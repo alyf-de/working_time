@@ -44,6 +44,7 @@ frappe.query_reports["Expected and Actual Working Time"] = {
 			fieldname: "daily_working_hours",
 			label: __("Daily Working Hours"),
 			fieldtype: "Float",
+			reqd: 1,
 			description: __(
 				"For Monday to Friday on dates without an employment contract",
 			),
