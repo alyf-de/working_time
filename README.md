@@ -62,6 +62,16 @@ In a **Working Time Log**, mark _Break_ (`is_break`) for any physical break. Reg
 
 German users may refer to [this article](https://www.kanzlei-chevalier.de/blog/dienstreise-als-arbeitszeit) for more information.
 
+## Expected Working Time
+
+The report _Expected and Actual Working Time_, the number cards and the month-end reminder use the expected working time of each day:
+
+- If an employment contract covers the day, the contract gives the working time. A day with no working time in the contract is not a working day.
+- Without a contract, Monday to Friday are working days with the _Daily Working Hours_ of the report.
+- Holidays of the employee's holiday list and days of leave (**Attendance** with status "On Leave") are not working days. A half day of leave halves the expected working time.
+
+This app does not have employment contracts. Another app can give them with the hook `working_time_per_day`. The hook is a function `(employee: str, from_date: date, to_date: date) -> dict[date, float]` that returns the working time in seconds for each date that a contract covers. If more than one app sets the hook, the last one is used. [ERPNext Germany](https://github.com/alyf-de/erpnext_germany) sets it from its **Employment Contract**.
+
 ## Notes on Time Logs
 
 Each **Working Time Log** _Note_ is either **internal** or **external**:

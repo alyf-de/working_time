@@ -5,7 +5,8 @@ import frappe
 from frappe import _
 from frappe.translate import print_language
 from frappe.utils.data import get_url
-from hrms.utils.holiday_list import get_holiday_dates_between_range
+
+from working_time.expected_working_time import get_expected_working_time
 
 
 def is_last_working_day(d: date, absent_days: list[date]) -> bool:
@@ -15,7 +16,7 @@ def is_last_working_day(d: date, absent_days: list[date]) -> bool:
 
 	Args:
 	- d: The date to check
-	- absent_days: List of absent days (including weekends, holidays, and leaves)
+	- absent_days: List of days that are not working days (days off, holidays, and leaves)
 	"""
 	# Get the last day of the month
 	last_dom = calendar.monthrange(d.year, d.month)[1]
@@ -46,11 +47,8 @@ def send_month_end_reminders():
 		fields=["name", "prefered_email", "first_name", "user_id", "reports_to"],
 		as_list=True,
 	):
-		holidays = get_holiday_dates_between_range(
-			employee, today, last_date, raise_exception_for_holiday_list=False
-		)
-		leaves = get_leaves(employee, today, last_date)
-		absent_days = list(set(holidays + leaves))
+		expected_days = get_expected_working_time(employee, today, last_date)
+		absent_days = [current_date for current_date, day in expected_days.items() if not day.is_working_day]
 
 		if not is_last_working_day(today, absent_days):
 			continue
@@ -78,20 +76,6 @@ Thanks in advance!"""
 					url=get_url(f"/desk/working-time?employee={employee}&docstatus=0"),
 				),
 			)
-
-
-def get_leaves(employee: str, first_date: date, last_date: date) -> list[date]:
-	return frappe.get_all(
-		"Attendance",
-		filters=[
-			("employee", "=", employee),
-			("attendance_date", ">=", first_date),
-			("attendance_date", "<=", last_date),
-			("status", "=", "On Leave"),
-			("docstatus", "=", 1),
-		],
-		pluck="attendance_date",
-	)
 
 
 def send_stale_reminders(cutoff_days: int = 3):

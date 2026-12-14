@@ -197,6 +197,10 @@ msgstr "Erwartete Arbeitszeit"
 msgid "Expected and Actual Working Time"
 msgstr "Erwartete und Tatsächliche Arbeitszeit"
 
+#: working_time/working_time/report/expected_and_actual_working_time/expected_and_actual_working_time.js:47
+msgid "For Monday to Friday on dates without an employment contract"
+msgstr "Für Montag bis Freitag an Tagen ohne Arbeitsvertrag"
+
 #. Name of a role
 #: working_time/working_time/doctype/freelancer_time/freelancer_time.json
 msgid "Freelancer"
