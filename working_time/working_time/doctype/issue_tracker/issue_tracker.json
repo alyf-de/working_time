@@ -16,7 +16,7 @@
  ],
  "fields": [
   {
-   "description": "e.g. your-domain.atlassian.net",
+   "description": "e.g. your-domain.atlassian.net for Jira or github.com/owner/repo for GitHub",
    "fieldname": "site_url",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -25,20 +25,23 @@
    "unique": 1
   },
   {
+   "depends_on": "eval:doc.type == \"Jira\"",
    "fieldname": "column_break_2",
    "fieldtype": "Section Break"
   },
   {
+   "depends_on": "eval:doc.type == \"Jira\"",
    "fieldname": "username",
    "fieldtype": "Data",
    "label": "Username",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.type == \"Jira\""
   },
   {
+   "depends_on": "eval:doc.type == \"Jira\"",
    "fieldname": "api_token",
    "fieldtype": "Password",
    "label": "API Token",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.type == \"Jira\""
   },
   {
    "fieldname": "column_break_4",
@@ -50,14 +53,14 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Type",
-   "options": "Jira",
+   "options": "Jira\nGitHub",
    "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-15 08:25:03.208377",
+ "modified": "2026-12-15 19:20:59.709316",
  "modified_by": "Administrator",
  "module": "Working Time",
  "name": "Issue Tracker",

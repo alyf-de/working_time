@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2026-12-15 19:21:00.712160",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "github_section",
+  "github_app_id",
+  "column_break_github",
+  "github_private_key"
+ ],
+ "fields": [
+  {
+   "description": "A private GitHub App with read access to Issues, Pull requests and Metadata, installed in your organization.",
+   "fieldname": "github_section",
+   "fieldtype": "Section Break",
+   "label": "GitHub"
+  },
+  {
+   "fieldname": "github_app_id",
+   "fieldtype": "Data",
+   "label": "GitHub App ID"
+  },
+  {
+   "fieldname": "column_break_github",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "github_private_key",
+   "fieldtype": "Password",
+   "label": "GitHub Private Key"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-15 19:21:00.712160",
+ "modified_by": "Administrator",
+ "module": "Working Time",
+ "name": "Working Time Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

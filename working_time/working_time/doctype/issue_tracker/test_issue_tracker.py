@@ -1,19 +1,24 @@
 # Copyright (c) 2023, ALYF GmbH and Contributors
 # See license.txt
 
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import frappe
+import jwt
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
 from frappe.tests import IntegrationTestCase
 from frappe.utils.password import Auth
 
-from working_time.issue_utils import get_issue_url
+from working_time.issue_utils import get_issue_title, get_issue_url
 from working_time.patches import rename_jira_site_to_issue_tracker
 
 COMPANY = "_Test Company 1"
 DATE = "2026-05-15"
 OLD_TRACKER = "old-tracker.example.com"
 NEW_TRACKER = "new-tracker.example.com"
+GITHUB_TRACKER = "github.com/example-org/example-repo"
+GITHUB_APP_ID = "12345"
 
 
 class IntegrationTestIssueTracker(IntegrationTestCase):
@@ -127,3 +132,94 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 		self.assertEqual(timesheet.time_logs[0].issue_url, f"https://{OLD_TRACKER}/browse/ABC-1")
 		self.assertEqual(timesheet.time_logs[0].description, "Fix login (ABC-1)")
 		get_issue_summary.assert_called_once_with("ABC-1")
+
+
+class IntegrationTestGitHubIssueTracker(IntegrationTestCase):
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		frappe.get_doc({"doctype": "Issue Tracker", "type": "GitHub", "site_url": GITHUB_TRACKER}).insert()
+
+		cls.private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+		settings = frappe.get_single("Working Time Settings")
+		settings.github_app_id = GITHUB_APP_ID
+		# A browser removes the line breaks when the key is pasted into a password field.
+		settings.github_private_key = (
+			cls.private_key.private_bytes(
+				serialization.Encoding.PEM,
+				serialization.PrivateFormat.PKCS8,
+				serialization.NoEncryption(),
+			)
+			.decode()
+			.replace("\n", "")
+		)
+		settings.save()
+
+	def setUp(self):
+		super().setUp()
+		frappe.cache.delete_value("working_time:github_installation_token:example-org")
+
+	def fake_github(self, method, url, headers, timeout):
+		path = url.removeprefix("https://api.github.com")
+		token = headers["Authorization"].removeprefix("Bearer ")
+		if path == "/repos/example-org/example-repo/installation":
+			claims = jwt.decode(token, self.private_key.public_key(), algorithms=["RS256"])
+			self.assertEqual(claims["iss"], GITHUB_APP_ID)
+			body = {"id": 42}
+		elif path == "/app/installations/42/access_tokens":
+			self.assertEqual(method, "POST")
+			body = {"token": "installation-token"}
+		elif path == "/repos/example-org/example-repo/issues/123":
+			self.assertEqual(token, "installation-token")
+			body = {"title": "Fix login"}
+
+		return MagicMock(json=MagicMock(return_value=body))
+
+	def test_site_url_must_be_a_repository(self):
+		tracker = frappe.get_doc(
+			{"doctype": "Issue Tracker", "type": "GitHub", "site_url": "https://github.com/example-org"}
+		)
+		self.assertRaises(frappe.ValidationError, tracker.insert)
+
+	def test_issue_key_must_be_a_number(self):
+		with patch("working_time.github_client.requests.request", side_effect=self.fake_github) as request:
+			for key in ("../../other-repo/issues/1", "0", "#123", "12a"):
+				self.assertRaises(frappe.ValidationError, get_issue_title, GITHUB_TRACKER, key)
+
+		request.assert_not_called()
+
+	def test_get_issue_url(self):
+		self.assertEqual(get_issue_url(GITHUB_TRACKER, "123"), f"https://{GITHUB_TRACKER}/issues/123")
+
+	def test_timesheet_gets_title_and_url_from_github(self):
+		project = frappe.get_doc(
+			{
+				"doctype": "Project",
+				"project_name": frappe.generate_hash(length=10),
+				"company": COMPANY,
+				"issue_tracker": GITHUB_TRACKER,
+			}
+		).insert()
+		freelancer_time = frappe.get_doc(
+			{
+				"doctype": "Freelancer Time",
+				"from_date": DATE,
+				"to_date": DATE,
+				"time_logs": [
+					{"date": DATE, "project": project.name, "duration": 3600, "issue_key": "123"},
+				],
+			}
+		).insert()
+
+		with patch("working_time.github_client.requests.request", side_effect=self.fake_github) as request:
+			freelancer_time.create_timesheets()
+			get_issue_title(GITHUB_TRACKER, "123")
+
+		timesheet = frappe.get_last_doc("Timesheet", filters={"freelancer_time": freelancer_time.name})
+		self.assertEqual(timesheet.time_logs[0].issue_url, f"https://{GITHUB_TRACKER}/issues/123")
+		self.assertEqual(timesheet.time_logs[0].description, "Fix login (123)")
+		# The second lookup uses the cached installation token.
+		requested_paths = [call.args[1] for call in request.call_args_list]
+		self.assertEqual(
+			requested_paths.count("https://api.github.com/app/installations/42/access_tokens"), 1
+		)
