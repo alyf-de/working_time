@@ -76,7 +76,7 @@ When you cancel a **Working Time**, the app deletes its draft **Timesheets** and
 
 The app sends email reminders to the _Preferred Email_ of the employee:
 
-- Each day, for each draft **Working Time** that is 3 or more days old.
+- Each day, for each draft **Working Time** that is 3 or more days old. If the employee has no _Preferred Email_, this reminder goes to the _User ID_.
 - On the last working day of the month, to each active employee.
 
 A reply to a reminder goes to the employee in _Reports to_.
