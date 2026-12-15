@@ -233,7 +233,7 @@ class WorkingTime(Document):
 
 		aggregated_time_logs = aggregate_time_logs(regular_logs)
 
-		for (project, task, key), data in aggregated_time_logs.items():
+		for (project, task, key, issue_tracker), data in aggregated_time_logs.items():
 			details = get_project_details(project)
 
 			self.insert_timesheet(
@@ -245,11 +245,11 @@ class WorkingTime(Document):
 				billing_hours=data["billable_hours"],
 				description=get_description(
 					task=task,
-					issue_tracker=data["issue_tracker"],
+					issue_tracker=issue_tracker,
 					key=key,
 					note="; ".join(data["customer_notes"]),
 				),
-				issue_url=get_issue_url(data["issue_tracker"], key),
+				issue_url=get_issue_url(issue_tracker, key),
 				internal_notes=data["internal_notes"],
 			)
 
@@ -448,15 +448,14 @@ def calculate_hours(log) -> tuple[float, float]:
 	return hours, billing_hours
 
 
-def aggregate_time_logs(time_logs) -> dict[tuple[str | None, str | None, str | None], dict]:
-	"""Aggregate time logs by project and issue key."""
+def aggregate_time_logs(time_logs) -> dict[tuple[str | None, str | None, str | None, str | None], dict]:
+	"""Aggregate time logs by project, task, issue key and issue tracker."""
 	aggregated_time_logs = {
-		# (log.project, log.task, log.key): {
+		# (log.project, log.task, log.key, log.issue_tracker): {
 		#     customer_notes: [],
 		#     internal_notes: [],
 		#     billable_hours: 0,
 		#     hours: 0,
-		#     issue_tracker: str | None,
 		# }
 	}
 
@@ -464,25 +463,25 @@ def aggregate_time_logs(time_logs) -> dict[tuple[str | None, str | None, str | N
 		if log.duration and log.project:
 			hours, billing_hours = calculate_hours(log)
 			customer_note, internal_note = parse_note(log.note)
+			group = (log.project, log.task, log.key, log.issue_tracker)
 
-			if (log.project, log.task, log.key) in aggregated_time_logs:
-				aggregated_time_logs[(log.project, log.task, log.key)]["hours"] += hours
-				aggregated_time_logs[(log.project, log.task, log.key)]["billable_hours"] += billing_hours
+			if group in aggregated_time_logs:
+				aggregated_time_logs[group]["hours"] += hours
+				aggregated_time_logs[group]["billable_hours"] += billing_hours
 
-				customer_notes = aggregated_time_logs[(log.project, log.task, log.key)]["customer_notes"]
+				customer_notes = aggregated_time_logs[group]["customer_notes"]
 				if customer_note and (not customer_notes or customer_notes[-1] != customer_note):
 					customer_notes.append(customer_note)
 
-				internal_notes = aggregated_time_logs[(log.project, log.task, log.key)]["internal_notes"]
+				internal_notes = aggregated_time_logs[group]["internal_notes"]
 				if internal_note and (not internal_notes or internal_notes[-1] != internal_note):
 					internal_notes.append(internal_note)
 			else:
-				aggregated_time_logs[(log.project, log.task, log.key)] = {
+				aggregated_time_logs[group] = {
 					"hours": hours,
 					"billable_hours": billing_hours,
 					"customer_notes": [customer_note] if customer_note else [],
 					"internal_notes": [internal_note] if internal_note else [],
-					"issue_tracker": log.issue_tracker,
 				}
 
 	return aggregated_time_logs
