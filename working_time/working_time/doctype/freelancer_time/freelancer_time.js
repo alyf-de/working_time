@@ -8,6 +8,10 @@ frappe.ui.form.on("Freelancer Time Log", {
 			frappe.model.set_value(cdt, cdn, "issue_key", "");
 		}
 	},
+	project: function (frm, cdt, cdn) {
+		// The server sets the Issue Tracker of the new project on save.
+		frappe.model.set_value(cdt, cdn, "issue_tracker", "");
+	},
 	issue_key: function (frm, cdt, cdn) {
 		const child = locals[cdt][cdn];
 		if (child.issue_key && child.task) {

@@ -16,7 +16,7 @@ class TestFreelancerTime(UnitTestCase):
 			}
 		)
 
-	def test_log_requires_task_jira_key_or_external_note(self):
+	def test_log_requires_task_issue_key_or_external_note(self):
 		freelancer_time = self.get_freelancer_time(
 			[
 				{
@@ -45,7 +45,7 @@ class TestFreelancerTime(UnitTestCase):
 		freelancer_time.time_logs[0].task = "TASK-1"
 		freelancer_time.validate()
 
-	def test_task_and_jira_key_are_exclusive(self):
+	def test_task_and_issue_key_are_exclusive(self):
 		freelancer_time = self.get_freelancer_time(
 			[
 				{

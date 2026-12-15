@@ -15,6 +15,7 @@
   "project",
   "task",
   "key",
+  "issue_tracker",
   "note",
   "section_break_9",
   "is_break",
@@ -44,7 +45,7 @@
    "fieldname": "key",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Jira-Key"
+   "label": "Issue Key"
   },
   {
    "columns": 1,
@@ -110,12 +111,20 @@
    "fieldname": "is_paid_break",
    "fieldtype": "Check",
    "label": "Paid"
+  },
+  {
+   "fieldname": "issue_tracker",
+   "fieldtype": "Link",
+   "label": "Issue Tracker",
+   "options": "Issue Tracker",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-05-26 23:07:44.926553",
+ "modified": "2026-12-15 08:28:58.253352",
  "modified_by": "Administrator",
  "module": "Working Time",
  "name": "Working Time Log",

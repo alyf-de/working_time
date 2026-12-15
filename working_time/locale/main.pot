@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Working Time VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-12-15 03:43+0053\n"
-"PO-Revision-Date: 2026-12-15 03:43+0053\n"
+"POT-Creation-Date: 2026-12-15 03:59+0053\n"
+"PO-Revision-Date: 2026-12-15 03:59+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language-Team: hallo@alyf.de\n"
 "MIME-Version: 1.0\n"
@@ -17,37 +17,37 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 #. Option for the 'Billable' (Select) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:90
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:91
 msgid "0%"
 msgstr ""
 
 #. Option for the 'Billable' (Select) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:90
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:91
 msgid "100%"
 msgstr ""
 
 #. Option for the 'Billable' (Select) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:90
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:91
 msgid "125%"
 msgstr ""
 
 #. Option for the 'Billable' (Select) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:90
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:91
 msgid "150%"
 msgstr ""
 
 #. Option for the 'Billable' (Select) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:90
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:91
 msgid "25%"
 msgstr ""
 
 #. Option for the 'Billable' (Select) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:90
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:91
 msgid "50%"
 msgstr ""
 
 #. Option for the 'Billable' (Select) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:90
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:91
 msgid "75%"
 msgstr ""
 
@@ -58,8 +58,8 @@ msgstr ""
 msgid "<p class=\"text-muted\">Notes starting with <code>\"+ \"</code> will get printed on the invoice, if any.<br>Other notes will be treated as internal.</p><p></p>"
 msgstr ""
 
-#. Label of the api_token (Password) field in DocType 'Jira Site'
-#: working_time/working_time/doctype/jira_site/jira_site.json:39
+#. Label of the api_token (Password) field in DocType 'Issue Tracker'
+#: working_time/working_time/doctype/issue_tracker/issue_tracker.json:40
 msgid "API Token"
 msgstr ""
 
@@ -73,7 +73,7 @@ msgid "Balance (Hours)"
 msgstr ""
 
 #. Label of the billable (Select) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:89
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:90
 msgid "Billable"
 msgstr ""
 
@@ -115,7 +115,7 @@ msgid "Blocks real holidays from an employee's holiday list. Ignores weekly off.
 msgstr ""
 
 #. Label of the is_break (Check) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:70
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:71
 msgid "Break"
 msgstr ""
 
@@ -182,7 +182,7 @@ msgid ""
 msgstr ""
 
 #. Description of the 'Paid' (Check) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:109
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:110
 msgid "Enable to count this break as paid working time (e.g. mandatory travel time)"
 msgstr ""
 
@@ -239,7 +239,7 @@ msgid "Freelancer Time"
 msgstr ""
 
 #. Name of a DocType
-#: working_time/working_time/doctype/freelancer_time_log/freelancer_time_log.json:65
+#: working_time/working_time/doctype/freelancer_time_log/freelancer_time_log.json:74
 msgid "Freelancer Time Log"
 msgstr ""
 
@@ -250,7 +250,7 @@ msgid "If set, all time logs for this project will be merged into a single 8-hou
 msgstr ""
 
 #. Description of the 'Note' (Small Text) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:93
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:94
 msgid "If the Issue Key is missing or needs additional explanation. Start with a \"+\" to get this printed on the invoice."
 msgstr ""
 
@@ -259,20 +259,31 @@ msgid "Is Holiday"
 msgstr ""
 
 #. Label of the issue_key (Data) field in DocType 'Freelancer Time Log'
-#: working_time/working_time/doctype/freelancer_time_log/freelancer_time_log.json:35
+#. Label of the key (Data) field in DocType 'Working Time Log'
+#: working_time/working_time/doctype/freelancer_time_log/freelancer_time_log.json:36
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:48
 msgid "Issue Key"
 msgstr ""
 
+#. Label of the issue_tracker (Link) field in DocType 'Freelancer Time Log'
 #. Name of a DocType
+#. Label of the issue_tracker (Link) field in DocType 'Working Time Log'
 #. Label of a Sidebar Item
-#: working_time/working_time/doctype/jira_site/jira_site.json:52
+#: working_time/working_time/doctype/freelancer_time_log/freelancer_time_log.json:62
+#: working_time/working_time/doctype/issue_tracker/issue_tracker.json:63
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:118
 #: working_time/working_time/sidebar/working_time/working_time.json:180
-msgid "Jira Site"
+msgid "Issue Tracker"
 msgstr ""
 
-#. Label of the key (Data) field in DocType 'Working Time Log'
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:47
-msgid "Jira-Key"
+#: working_time/issue_utils.py:36
+#, python-brace-format
+msgid "Issue Tracker type {0} is not supported."
+msgstr ""
+
+#. Option for the 'Type' (Select) field in DocType 'Issue Tracker'
+#: working_time/working_time/doctype/issue_tracker/issue_tracker.json:53
+msgid "Jira"
 msgstr ""
 
 #. Label of the mandatory_breaks (Table) field in DocType 'Working Time Policy'
@@ -292,7 +303,7 @@ msgstr ""
 msgid "Min Rest Between Days"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:190
+#: working_time/working_time/doctype/working_time/working_time.py:193
 msgid "Missing Time Log"
 msgstr ""
 
@@ -327,10 +338,10 @@ msgstr ""
 #: working_time/working_time/doctype/freelancer_time/freelancer_time.py:44
 #: working_time/working_time/doctype/working_time/working_time.py:68
 #, python-brace-format
-msgid "Please add a task, Jira key, or external note to billable row {0}"
+msgid "Please add a task, issue key, or external note to billable row {0}"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:187
+#: working_time/working_time/doctype/working_time/working_time.py:190
 #, python-brace-format
 msgid "Please add at least one time log for the whole day project {0}."
 msgstr ""
@@ -343,7 +354,7 @@ msgstr ""
 #: working_time/working_time/doctype/freelancer_time/freelancer_time.py:39
 #: working_time/working_time/doctype/working_time/working_time.py:63
 #, python-brace-format
-msgid "Please select either a task or a Jira key in row {0}, not both."
+msgid "Please select either a task or an issue key in row {0}, not both."
 msgstr ""
 
 #. Label of the productive_time (Duration) field in DocType 'Working Time'
@@ -351,12 +362,12 @@ msgstr ""
 msgid "Productive Time"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:119
+#: working_time/working_time/doctype/working_time/working_time.py:122
 #, python-brace-format
 msgid "Productive time ({0}) exceeds the maximum allowed ({1}) per day"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:132
+#: working_time/working_time/doctype/working_time/working_time.py:135
 #, python-brace-format
 msgid "Productive time of {0} or more requires at least {1} of break time"
 msgstr ""
@@ -381,13 +392,13 @@ msgstr ""
 msgid "Required Break Minutes"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:176
+#: working_time/working_time/doctype/working_time/working_time.py:179
 #, python-brace-format
 msgid "Rest time since previous day ({0}) is less than the required minimum ({1})"
 msgstr ""
 
-#. Label of the site_url (Data) field in DocType 'Jira Site'
-#: working_time/working_time/doctype/jira_site/jira_site.json:22
+#. Label of the site_url (Data) field in DocType 'Issue Tracker'
+#: working_time/working_time/doctype/issue_tracker/issue_tracker.json:23
 msgid "Site URL"
 msgstr ""
 
@@ -410,8 +421,8 @@ msgstr ""
 msgid "The date in row {0} is before the start date."
 msgstr ""
 
-#: working_time/working_time/doctype/freelancer_time/freelancer_time.py:49
-#: working_time/working_time/doctype/working_time/working_time.py:73
+#: working_time/working_time/doctype/freelancer_time/freelancer_time.py:52
+#: working_time/working_time/doctype/working_time/working_time.py:76
 #, python-brace-format
 msgid "The task in row {0} does not belong to project {1}."
 msgstr ""
@@ -461,7 +472,7 @@ msgid "Working Time Break Policy"
 msgstr ""
 
 #. Name of a DocType
-#: working_time/working_time/doctype/working_time_log/working_time_log.json:121
+#: working_time/working_time/doctype/working_time_log/working_time_log.json:130
 msgid "Working Time Log"
 msgstr ""
 
@@ -475,17 +486,17 @@ msgstr ""
 msgid "Working Time Summary"
 msgstr ""
 
-#. Description of the 'Site URL' (Data) field in DocType 'Jira Site'
-#: working_time/working_time/doctype/jira_site/jira_site.json:18
+#. Description of the 'Site URL' (Data) field in DocType 'Issue Tracker'
+#: working_time/working_time/doctype/issue_tracker/issue_tracker.json:19
 msgid "e.g. your-domain.atlassian.net"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:100
+#: working_time/working_time/doctype/working_time/working_time.py:103
 #, python-brace-format
 msgid "{0} is a blocked day according to the Working Time Policy"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:108
+#: working_time/working_time/doctype/working_time/working_time.py:111
 #, python-brace-format
 msgid "{0} is a holiday according to your holiday list"
 msgstr ""

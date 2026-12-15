@@ -11,7 +11,7 @@ from frappe.model.docstatus import DocStatus
 from frappe.model.document import Document
 from frappe.utils.data import add_to_date, flt, format_duration, get_time, getdate
 
-from working_time.jira_utils import get_jira_issue_url
+from working_time.issue_utils import get_issue_url
 from working_time.timesheet_utils import get_description
 from working_time.working_time.number_card.number_cards import get_chart_data
 
@@ -60,13 +60,16 @@ class WorkingTime(Document):
 
 			if log.task and log.key:
 				frappe.throw(
-					_("Please select either a task or a Jira key in row {0}, not both.").format(log.idx)
+					_("Please select either a task or an issue key in row {0}, not both.").format(log.idx)
 				)
 
 			if billable_row_missing_invoice_reference(log):
 				frappe.throw(
-					_("Please add a task, Jira key, or external note to billable row {0}").format(log.idx)
+					_("Please add a task, issue key, or external note to billable row {0}").format(log.idx)
 				)
+
+			if log.key and log.project and not log.issue_tracker:
+				log.issue_tracker = frappe.db.get_value("Project", log.project, "issue_tracker")
 
 			if task_not_in_project(log.task, log.project):
 				frappe.throw(
@@ -230,7 +233,7 @@ class WorkingTime(Document):
 
 		aggregated_time_logs = aggregate_time_logs(regular_logs)
 
-		for (project, task, key), data in aggregated_time_logs.items():
+		for (project, task, key, issue_tracker), data in aggregated_time_logs.items():
 			details = get_project_details(project)
 
 			self.insert_timesheet(
@@ -242,11 +245,11 @@ class WorkingTime(Document):
 				billing_hours=data["billable_hours"],
 				description=get_description(
 					task=task,
-					jira_site=details.jira_site,
+					issue_tracker=issue_tracker,
 					key=key,
 					note="; ".join(data["customer_notes"]),
 				),
-				jira_issue_url=get_jira_issue_url(details.jira_site, key),
+				issue_url=get_issue_url(issue_tracker, key),
 				internal_notes=data["internal_notes"],
 			)
 
@@ -260,7 +263,7 @@ class WorkingTime(Document):
 			if internal_note and (not internal_notes or internal_notes[-1] != internal_note):
 				internal_notes.append(internal_note)
 
-			customer_notes = customer_notes_by_ref.setdefault((log.key, log.task), [])
+			customer_notes = customer_notes_by_ref.setdefault((log.key, log.task, log.issue_tracker), [])
 			if customer_note and (not customer_notes or customer_notes[-1] != customer_note):
 				customer_notes.append(customer_note)
 
@@ -275,10 +278,10 @@ class WorkingTime(Document):
 		)
 
 		lines = []
-		for (key, task), customer_notes in customer_notes_by_ref.items():
+		for (key, task, issue_tracker), customer_notes in customer_notes_by_ref.items():
 			note = "; ".join(customer_notes)
 			if key or task:
-				line = get_description(task=task, jira_site=details.jira_site, key=key)
+				line = get_description(task=task, issue_tracker=issue_tracker, key=key)
 				if note:
 					line += f": {note}"
 				lines.append(line)
@@ -286,7 +289,7 @@ class WorkingTime(Document):
 				lines.append(note)
 
 		description = "\n".join(lines) or "-"
-		keys = [key for key, _task in customer_notes_by_ref if key]
+		issues = [(issue_tracker, key) for key, _task, issue_tracker in customer_notes_by_ref if key]
 		hours = sum(log.duration or 0 for log in logs) / ONE_HOUR
 
 		self.insert_timesheet(
@@ -297,7 +300,7 @@ class WorkingTime(Document):
 			hours=hours,
 			billing_hours=WHOLE_DAY_HOURS,
 			description=description,
-			jira_issue_url=get_jira_issue_url(details.jira_site, keys[0]) if len(keys) == 1 else None,
+			issue_url=get_issue_url(*issues[0]) if len(issues) == 1 else None,
 			internal_notes=internal_notes,
 		)
 
@@ -310,7 +313,7 @@ class WorkingTime(Document):
 		hours,
 		billing_hours,
 		description,
-		jira_issue_url,
+		issue_url,
 		internal_notes,
 	):
 		costing_rate = get_costing_rate(self.employee)
@@ -332,7 +335,7 @@ class WorkingTime(Document):
 						"from_time": self.date,
 						"billing_hours": billing_hours,
 						"description": description,
-						"jira_issue_url": jira_issue_url,
+						"issue_url": issue_url,
 					}
 				],
 				"note": ",\n".join(internal_notes),
@@ -378,7 +381,7 @@ def get_project_details(project: str):
 	return frappe.get_value(
 		"Project",
 		project,
-		["customer", "billing_rate", "billing_rate_per_day", "jira_site"],
+		["customer", "billing_rate", "billing_rate_per_day"],
 		as_dict=True,
 	)
 
@@ -445,10 +448,10 @@ def calculate_hours(log) -> tuple[float, float]:
 	return hours, billing_hours
 
 
-def aggregate_time_logs(time_logs) -> dict[tuple[str | None, str | None, str | None], dict]:
-	"""Aggregate time logs by project and issue key."""
+def aggregate_time_logs(time_logs) -> dict[tuple[str | None, str | None, str | None, str | None], dict]:
+	"""Aggregate time logs by project, task, issue key and issue tracker."""
 	aggregated_time_logs = {
-		# (log.project, log.task, log.key): {
+		# (log.project, log.task, log.key, log.issue_tracker): {
 		#     customer_notes: [],
 		#     internal_notes: [],
 		#     billable_hours: 0,
@@ -460,20 +463,21 @@ def aggregate_time_logs(time_logs) -> dict[tuple[str | None, str | None, str | N
 		if log.duration and log.project:
 			hours, billing_hours = calculate_hours(log)
 			customer_note, internal_note = parse_note(log.note)
+			group = (log.project, log.task, log.key, log.issue_tracker)
 
-			if (log.project, log.task, log.key) in aggregated_time_logs:
-				aggregated_time_logs[(log.project, log.task, log.key)]["hours"] += hours
-				aggregated_time_logs[(log.project, log.task, log.key)]["billable_hours"] += billing_hours
+			if group in aggregated_time_logs:
+				aggregated_time_logs[group]["hours"] += hours
+				aggregated_time_logs[group]["billable_hours"] += billing_hours
 
-				customer_notes = aggregated_time_logs[(log.project, log.task, log.key)]["customer_notes"]
+				customer_notes = aggregated_time_logs[group]["customer_notes"]
 				if customer_note and (not customer_notes or customer_notes[-1] != customer_note):
 					customer_notes.append(customer_note)
 
-				internal_notes = aggregated_time_logs[(log.project, log.task, log.key)]["internal_notes"]
+				internal_notes = aggregated_time_logs[group]["internal_notes"]
 				if internal_note and (not internal_notes or internal_notes[-1] != internal_note):
 					internal_notes.append(internal_note)
 			else:
-				aggregated_time_logs[(log.project, log.task, log.key)] = {
+				aggregated_time_logs[group] = {
 					"hours": hours,
 					"billable_hours": billing_hours,
 					"customer_notes": [customer_note] if customer_note else [],

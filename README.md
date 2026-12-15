@@ -9,8 +9,8 @@ Companies that use ERPNext for time tracking and billing, with optional Atlassia
 - Allows logging of miscellaneous time, project time, breaks and paid breaks
 - Allows to set a percentage of working time as billable time in a Working Time Log
 - Rounds billable time to 5 minutes
-- Lets you set a **Task** or a Jira _Key_ on a time log, not both
-- Sets **Timesheet Detail** _Description_ from **Task** _Subject_ and the task name (`Subject (TASK-00001)`), or from the Jira issue summary and _Key_ (`Summary (PROJ-123)`)
+- Lets you set a **Task** or an _Issue Key_ on a time log, not both
+- Sets **Timesheet Detail** _Description_ from **Task** _Subject_ and the task name (`Subject (TASK-00001)`), or from the issue title and _Issue Key_ (`Summary (PROJ-123)`)
 - Creates ERPNext **Timesheets**
 - Creates ERPNext **Attendances**
 - Report of actual vs. expected working time per Employee
@@ -33,17 +33,17 @@ Companies that use ERPNext for time tracking and billing, with optional Atlassia
    bench install-app working_time
    ```
 
-- Create a **Jira Site**, enter your _Site URL_, _Username_ and a non-scoped _API Token_
+- Create an **Issue Tracker** with _Type_ "Jira", enter your _Site URL_, _Username_ and a non-scoped _API Token_
   (scoped API tokens are not supported)
 - Enable _Ignore Employee Time Overlap_ and _Ignore User Time Overlap_ in **Projects Settings**
 - Open or create an ERPNext **Project**
-    - Link it to your **Jira Site**
+    - Link it to your **Issue Tracker**
     - Set the _Billing Rate per Hour_
 - Create **Activity Cost** records for your **Employees** (_Activity Type_: "Default")
 - Create your first **Working Time**
     - Add a time log with description,
     - Add a time log and mark it as a break,
-    - Add a time log and link it to a _Project_ and a **Task** or Jira issue _Key_
+    - Add a time log and link it to a _Project_ and a **Task** or an _Issue Key_
 - Submit your **Working Time**
 
 ## Time Fields
@@ -93,9 +93,9 @@ Each **Working Time Log** _Note_ is either **internal** or **external**:
 | **Internal** | plain text | internal documentation only |
 | **External** | starts with `+`, at least 3 characters after `+` | customer-facing invoice text |
 
-A time log can have a _Task_ or a Jira _Key_, not both.
+A time log can have a _Task_ or an _Issue Key_, not both.
 
-On save, billable rows without a _Task_ or Jira _Key_ must include an external note with at least 3 characters after `+`.
+On save, billable rows without a _Task_ or _Issue Key_ must include an external note with at least 3 characters after `+`.
 
 ### Short rules
 
@@ -103,12 +103,12 @@ On save, billable rows without a _Task_ or Jira _Key_ must include an external n
 
 - the row is a break
 - a _Task_ is set
-- a Jira _Key_ is set
+- an _Issue Key_ is set
 
 **External note required when:**
 
 - the row has a _Project_ and _Billable_ is greater than `0%`
-- no _Task_ and no Jira _Key_
+- no _Task_ and no _Issue Key_
 
 ### Decision flow
 
@@ -116,13 +116,13 @@ On save, billable rows without a _Task_ or Jira _Key_ must include an external n
 flowchart TD
     A[Working Time Log row] --> B{Break?}
     B -->|yes| OK[No note required]
-    B -->|no| C{Task or Jira Key set?}
+    B -->|no| C{Task or Issue Key set?}
     C -->|yes| OK
     C -->|no| D{Billable > 0% and Project set?}
     D -->|no| OK
     D -->|yes| E{External note +... with 3+ chars?}
     E -->|yes| OK
-    E -->|no| FAIL[Reject: add Task, Jira Key, or external note]
+    E -->|no| FAIL[Reject: add Task, Issue Key, or external note]
 ```
 
 ### Examples
@@ -140,12 +140,14 @@ flowchart TD
 Billable rows (_Project_ set and _Billable_ greater than `0%`) must include at least one billing reference:
 
 - a _Task_, or
-- a Jira issue _Key_, or
+- an _Issue Key_, or
 - an external _Note_ (starting with `+`)
 
-Set a _Task_ or a Jira issue _Key_, not both.
+Set a _Task_ or an _Issue Key_, not both.
 
-On submit, **Timesheet Detail** _Description_ uses **Task** _Subject_ and the task name if a _Task_ is set (`Subject (TASK-00001)`; if _Subject_ is empty, only the task name). Otherwise it uses the Jira issue summary and _Key_ (`Summary (PROJ-123)`). If the row also has an external _Note_, the note is appended to the description.
+On submit, **Timesheet Detail** _Description_ uses **Task** _Subject_ and the task name if a _Task_ is set (`Subject (TASK-00001)`; if _Subject_ is empty, only the task name). Otherwise it uses the issue title and _Issue Key_ (`Summary (PROJ-123)`). If the row also has an external _Note_, the note is appended to the description.
+
+On save, a row with an _Issue Key_ gets the _Issue Tracker_ of its **Project**. The row keeps this value, also when the **Project** changes to another **Issue Tracker** later. Thus, old keys continue to refer to the old tracker, also in amended documents. When you change the _Project_ of a row, the form clears its _Issue Tracker_.
 
 Rows with only an internal note are rejected on billable rows. Billable time is rounded to 5-minute increments when **Timesheets** are created on submit.
 
