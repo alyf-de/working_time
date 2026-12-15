@@ -19,7 +19,7 @@ jobs:
           node-version: "lts/*"
       - name: Setup dependencies
         run: |
-          npm install @semantic-release/git @semantic-release/exec --no-save
+          npm install @semantic-release/git @semantic-release/exec conventional-changelog-conventionalcommits@9 --no-save
       - name: Create Release
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
