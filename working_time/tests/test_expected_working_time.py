@@ -10,7 +10,7 @@ from frappe.tests import IntegrationTestCase, freeze_time
 from working_time.expected_working_time import get_expected_working_time
 from working_time.reminders import send_month_end_reminders
 from working_time.working_time.report.expected_and_actual_working_time.expected_and_actual_working_time import (
-	get_data,
+	execute,
 )
 
 HOUR = 60 * 60
@@ -108,7 +108,14 @@ class IntegrationTestExpectedWorkingTime(IntegrationTestCase):
 
 	def test_report_flags_missing_time_on_working_days_only(self):
 		with self.patch_hooks({"working_time_per_day": [FOUR_DAY_WEEK]}):
-			rows = list(get_data(self.employee, WEDNESDAY, FRIDAY, 8, "working_time"))
+			rows = execute(
+				{
+					"employee": self.employee,
+					"from_date": WEDNESDAY,
+					"to_date": FRIDAY,
+					"daily_working_hours": 8,
+				}
+			)[1]
 
 		not_plausible_by_date = {row[0]: row[7] for row in rows}
 		self.assertEqual(not_plausible_by_date[WEDNESDAY], 1)

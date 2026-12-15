@@ -294,4 +294,13 @@ working_time_custom_fields = {
 			"insert_after": "holiday_list",
 		}
 	],
+	"Leave Type": [
+		{
+			"fieldname": "deduct_from_flexitime",
+			"label": "Deduct from Flexitime",
+			"fieldtype": "Check",
+			"insert_after": "is_compensatory",
+			"description": "Leave of this type keeps the expected working time. Thus, it reduces the flexitime balance.",
+		}
+	],
 }

@@ -10,7 +10,7 @@ from frappe.tests import IntegrationTestCase, freeze_time
 
 from working_time.reminders import send_month_end_reminders
 from working_time.working_time.report.expected_and_actual_working_time.expected_and_actual_working_time import (
-	get_data,
+	execute,
 )
 
 COMPANY = "_Test Company"
@@ -68,7 +68,14 @@ class IntegrationTestHolidayListAssignment(IntegrationTestCase):
 		self.assertRaises(frappe.ValidationError, working_time.validate_holiday_block, policy)
 
 	def test_report_marks_assigned_holidays(self):
-		rows = list(get_data(self.employee, DAY_BEFORE_HOLIDAY, HOLIDAY, 8, "working_time"))
+		rows = execute(
+			{
+				"employee": self.employee,
+				"from_date": DAY_BEFORE_HOLIDAY,
+				"to_date": HOLIDAY,
+				"daily_working_hours": 8,
+			}
+		)[1]
 		is_holiday_by_date = {row[0]: row[3] for row in rows}
 
 		self.assertEqual(is_holiday_by_date, {DAY_BEFORE_HOLIDAY: 0, HOLIDAY: 1})
