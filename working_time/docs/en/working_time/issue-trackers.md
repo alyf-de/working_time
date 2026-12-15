@@ -73,7 +73,7 @@ A **Task** can show the GitHub issues and pull requests that mention its name, f
 1. Create an **Issue Tracker** of type "GitHub" for the repository. See the steps above.
 2. In the **Project**, select this **Issue Tracker** in _Code Repository_.
 
-_Code Repository_ is separate from _Issue Tracker_, because a project can have its issues in Jira and its code on GitHub. If both are on GitHub, select the same **Issue Tracker** in both fields. If _Code Repository_ is empty, the **Task** shows no links.
+_Code Repository_ is separate from _Issue Tracker_, because a project can have its issues in Jira and its code on GitHub. If _Code Repository_ is empty and _Issue Tracker_ is a GitHub repository, the **Task** uses _Issue Tracker_. Thus, if the issues and the code are in the same GitHub repository, you can leave _Code Repository_ empty.
 
 When you open the **Task**, the app searches the repository for the task name. It shows each result with its title and its state: "Open", "Merged" or "Closed".
 

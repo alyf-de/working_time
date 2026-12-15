@@ -260,7 +260,7 @@ working_time_custom_fields = {
 			"options": "Issue Tracker",
 			"link_filters": '[["Issue Tracker", "type", "=", "GitHub"]]',
 			"insert_after": "default_key",
-			"description": "GitHub issues and pull requests that mention a task name are shown on the task.",
+			"description": "GitHub issues and pull requests that mention a task name are shown on the task. If empty, the Issue Tracker is used if it is on GitHub.",
 		},
 	],
 	"Task": [

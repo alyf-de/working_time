@@ -69,21 +69,40 @@ class IntegrationTestTaskGitHubLinks(IntegrationTestCase):
 		request.assert_called_once()
 		get_installation_token.assert_called_once_with("example-org/task-links")
 
-	def test_no_links_without_code_repository(self):
+	def get_task(self, **project_fields) -> str:
 		project = frappe.get_doc(
 			{
 				"doctype": "Project",
 				"project_name": frappe.generate_hash(length=10),
 				"company": COMPANY,
-				"issue_tracker": REPOSITORY,
+				**project_fields,
 			}
 		).insert()
-		task = frappe.get_doc({"doctype": "Task", "subject": "No code", "project": project.name}).insert()
+		return frappe.get_doc({"doctype": "Task", "subject": "Other", "project": project.name}).insert().name
 
-		with patch("working_time.github_client.requests.request") as request:
-			self.assertEqual(get_github_links(task.name), [])
+	@patch("working_time.github_client.search_issues", return_value=[])
+	def test_falls_back_to_github_issue_tracker(self, search_issues):
+		task = self.get_task(issue_tracker=REPOSITORY)
 
-		request.assert_not_called()
+		get_github_links(task)
+
+		search_issues.assert_called_once_with("example-org/task-links", task)
+
+	@patch("working_time.github_client.search_issues")
+	def test_no_links_without_github_repository(self, search_issues):
+		jira_tracker = frappe.get_doc(
+			{
+				"doctype": "Issue Tracker",
+				"type": "Jira",
+				"site_url": "task-links.atlassian.net",
+				"username": "bot",
+				"api_token": "secret",
+			}
+		).insert()
+
+		self.assertEqual(get_github_links(self.get_task()), [])
+		self.assertEqual(get_github_links(self.get_task(issue_tracker=jira_tracker.name)), [])
+		search_issues.assert_not_called()
 
 	def test_needs_read_permission_on_task(self):
 		frappe.set_user("Guest")
