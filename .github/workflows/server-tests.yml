@@ -15,6 +15,7 @@ on:
       - "**.csv"
       - "**.pot"
       - "**.po"
+      - "**/docs/**"
   pull_request:
     paths-ignore:
       - "**.css"
@@ -24,6 +25,7 @@ on:
       - "**.csv"
       - "**.pot"
       - "**.po"
+      - "**/docs/**"
 
 concurrency:
   group: version-16-working_time-${{ github.event.pull_request.number || github.ref }}
