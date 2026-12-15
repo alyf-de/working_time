@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Working Time VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-12-15 02:55+0053\n"
+"POT-Creation-Date: 2026-12-15 03:43+0053\n"
 "PO-Revision-Date: 2026-03-27 14:57+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language-Team: hallo@alyf.de\n"
@@ -125,12 +125,14 @@ msgid "Break Time"
 msgstr "Pausenzeit"
 
 #: working_time/working_time/report/expected_and_actual_working_time/expected_and_actual_working_time.py:212
-msgid "Change (Hours)"
-msgstr "Veränderung (Stunden)"
+msgctxt "Flexitime"
+msgid "Change"
+msgstr "Veränderung"
 
 #: working_time/working_time/report/expected_and_actual_working_time/expected_and_actual_working_time.py:213
-msgid "Closing Balance (Hours)"
-msgstr "Endsaldo (Stunden)"
+msgctxt "Flexitime"
+msgid "Closing Balance"
+msgstr "Endsaldo"
 
 #. Label of a number card in the Time Tracking Workspace
 #: working_time/working_time/workspace/time_tracking/time_tracking.json:22
@@ -201,12 +203,14 @@ msgstr "Erwartete Arbeitszeit"
 #. Name of a report
 #. Label of a Sidebar Item
 #: working_time/working_time/report/expected_and_actual_working_time/expected_and_actual_working_time.json:21
-#: working_time/working_time/sidebar/working_time/working_time.json:92
+#: working_time/working_time/sidebar/working_time/working_time.json:127
 msgid "Expected and Actual Working Time"
 msgstr "Erwartete und Tatsächliche Arbeitszeit"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #: working_time/working_time/doctype/flexitime_correction/flexitime_correction.json:89
+#: working_time/working_time/sidebar/working_time/working_time.json:92
 msgid "Flexitime Correction"
 msgstr "Gleitzeitkorrektur"
 
@@ -233,14 +237,14 @@ msgstr "Freelancer"
 #. Name of a DocType
 #. Label of a Sidebar Item
 #: working_time/working_time/doctype/freelancer_rate/freelancer_rate.json:36
-#: working_time/working_time/sidebar/working_time/working_time.json:123
+#: working_time/working_time/sidebar/working_time/working_time.json:162
 msgid "Freelancer Rate"
 msgstr "Freelancer-Satz"
 
 #. Name of a DocType
 #. Label of a Sidebar Item
 #: working_time/working_time/doctype/freelancer_time/freelancer_time.json:86
-#: working_time/working_time/sidebar/working_time/working_time.json:61
+#: working_time/working_time/sidebar/working_time/working_time.json:74
 msgid "Freelancer Time"
 msgstr "Freelancer-Zeit"
 
@@ -272,7 +276,7 @@ msgstr "Issue-Key"
 #. Name of a DocType
 #. Label of a Sidebar Item
 #: working_time/working_time/doctype/jira_site/jira_site.json:52
-#: working_time/working_time/sidebar/working_time/working_time.json:139
+#: working_time/working_time/sidebar/working_time/working_time.json:180
 msgid "Jira Site"
 msgstr "Jira-Site"
 
@@ -316,8 +320,9 @@ msgid "Only submitted working times are considered in this table."
 msgstr "Nur gebuchte Arbeitszeiten werden in dieser Tabelle berücksichtigt."
 
 #: working_time/working_time/report/expected_and_actual_working_time/expected_and_actual_working_time.py:211
-msgid "Opening Balance (Hours)"
-msgstr "Anfangssaldo (Stunden)"
+msgctxt "Flexitime"
+msgid "Opening Balance"
+msgstr "Anfangssaldo"
 
 #. Label of the paid_break_time (Duration) field in DocType 'Working Time'
 #: working_time/working_time/doctype/working_time/working_time.json:162
@@ -445,8 +450,8 @@ msgstr "Arbeitsschwelle"
 #. Title of a Sidebar
 #. Label of a Sidebar Item
 #: working_time/working_time/doctype/working_time/working_time.json:209
-#: working_time/working_time/sidebar/working_time/working_time.json:29
-#: working_time/working_time/sidebar/working_time/working_time.json:152
+#: working_time/working_time/sidebar/working_time/working_time.json:38
+#: working_time/working_time/sidebar/working_time/working_time.json:196
 msgid "Working Time"
 msgstr "Arbeitszeit"
 

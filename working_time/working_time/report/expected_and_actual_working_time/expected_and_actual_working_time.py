@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import frappe
 from babel.dates import format_date
 from frappe import _
-from frappe.utils.data import flt, getdate
+from frappe.utils.data import flt, format_duration, getdate
 
 from working_time.expected_working_time import get_expected_working_time
 
@@ -208,17 +208,22 @@ def get_balance_summary(
 			balance = balance_by_date[current_date] * HOUR
 
 	return None, [
-		get_summary_item(_("Opening Balance (Hours)"), opening_balance),
-		get_summary_item(_("Change (Hours)"), balance - opening_balance),
-		get_summary_item(_("Closing Balance (Hours)"), balance),
+		get_summary_item(_("Opening Balance", context="Flexitime"), opening_balance),
+		get_summary_item(_("Change", context="Flexitime"), balance - opening_balance),
+		get_summary_item(_("Closing Balance", context="Flexitime"), balance),
 	]
 
 
 def get_summary_item(label: str, seconds: float) -> dict:
-	hours = flt(seconds / HOUR, 2)
+	"""Return a summary item that shows the duration in hours and minutes, like "-12h 30m".
+
+	The report summary formats a "Duration" without the options `hide_days` and `hide_seconds`,
+	so we format it here.
+	"""
+	seconds_in_full_minutes = round(seconds / 60) * 60
 	return {
 		"label": label,
-		"value": hours,
-		"datatype": "Float",
-		"indicator": "Green" if hours >= 0 else "Red",
+		"value": format_duration(seconds_in_full_minutes, hide_days=True) or "0m",
+		"datatype": "Data",
+		"indicator": "Green" if seconds_in_full_minutes >= 0 else "Red",
 	}

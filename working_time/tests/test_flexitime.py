@@ -139,9 +139,9 @@ class IntegrationTestFlexitime(IntegrationTestCase):
 		self.assertEqual(
 			balance,
 			{
-				"Opening Balance (Hours)": 10,
-				"Change (Hours)": -11,
-				"Closing Balance (Hours)": -1,
+				"Opening Balance": "10h",
+				"Change": "-11h",
+				"Closing Balance": "-1h",
 			},
 		)
 
@@ -153,9 +153,9 @@ class IntegrationTestFlexitime(IntegrationTestCase):
 		self.assertEqual(
 			balance,
 			{
-				"Opening Balance (Hours)": -1,
-				"Change (Hours)": -2,
-				"Closing Balance (Hours)": -3,
+				"Opening Balance": "-1h",
+				"Change": "-2h",
+				"Closing Balance": "-3h",
 			},
 		)
 

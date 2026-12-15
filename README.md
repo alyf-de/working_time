@@ -75,7 +75,7 @@ This app does not have employment contracts. Another app can give them with the 
 
 ## Flexitime
 
-The report _Expected and Actual Working Time_ shows the flexitime balance of the employee in the summary: _Opening Balance_, _Change_ and _Closing Balance_, in hours.
+The report _Expected and Actual Working Time_ shows the flexitime balance of the employee in the summary: _Opening Balance_, _Change_ and _Closing Balance_, in hours and minutes.
 
 - The balance starts at the last submitted **Flexitime Correction** before _From Date_. For each day after it, the report adds the difference between the actual and the expected working time.
 - A **Flexitime Correction** sets the balance at the end of its _Date_. Use it for the opening balance at go-live, an overtime payout or a yearly settlement. Each employee can have one submitted correction per date.
