@@ -66,6 +66,21 @@ Click _Create GitHub App_.
 4. Save.
 5. For each repository, create an **Issue Tracker** with _Type_ "GitHub" and _Site URL_ "github.com/owner/repo".
 
+### GitHub links on a Task
+
+A **Task** can show the GitHub issues and pull requests that mention its name, for example "TASK-2026-00123".
+
+1. Create an **Issue Tracker** of type "GitHub" for the repository. See the steps above.
+2. In the **Project**, select this **Issue Tracker** in _Code Repository_.
+
+_Code Repository_ is separate from _Issue Tracker_, because a project can have its issues in Jira and its code on GitHub. If both are on GitHub, select the same **Issue Tracker** in both fields. If _Code Repository_ is empty, the **Task** shows no links.
+
+When you open the **Task**, the app searches the repository for the task name. It shows each result with its title and its state: "Open", "Merged" or "Closed".
+
+GitHub searches the title and the description of issues and pull requests. It does not search branch names. Thus, put the task name in the title or the description of the pull request.
+
+The app keeps each search result for five minutes. Thus, a new pull request can take up to five minutes to show on the **Task**. GitHub allows 30 searches per minute for the GitHub App.
+
 ### Limits
 
 A private GitHub App can only be installed on the account that owns it. Thus, repositories of other organizations are not supported.

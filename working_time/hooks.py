@@ -43,7 +43,7 @@ add_to_apps_screen = [
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Task": "public/js/task.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -252,6 +252,23 @@ working_time_custom_fields = {
 			"fieldtype": "Data",
 			"insert_after": "issue_tracker",
 			"translatable": 0,
+		},
+		{
+			"fieldname": "code_repository",
+			"label": "Code Repository",
+			"fieldtype": "Link",
+			"options": "Issue Tracker",
+			"link_filters": '[["Issue Tracker", "type", "=", "GitHub"]]',
+			"insert_after": "default_key",
+			"description": "GitHub issues and pull requests that mention a task name are shown on the task.",
+		},
+	],
+	"Task": [
+		{
+			"fieldname": "github_links",
+			"label": "GitHub Links",
+			"fieldtype": "HTML",
+			"insert_after": "description",
 		},
 	],
 	"Timesheet": [
