@@ -9,7 +9,7 @@ roles:
 
 When you install the app, it does these steps:
 
-- It adds custom fields to **Project**, **Timesheet**, **Timesheet Detail**, **Attendance**, **Employee** and **Leave Type**.
+- It adds custom fields to **Project**, **Task**, **Timesheet**, **Timesheet Detail**, **Attendance**, **Employee** and **Leave Type**.
 - It creates the **Activity Type** "Default". All **Timesheets** from this app use it.
 - On a new site, it enables _Ignore Employee Time Overlap_ and _Ignore User Time Overlap_ in **Projects Settings**. On an existing site, it does not change these settings.
 
@@ -31,6 +31,7 @@ Open or create each **Project** that employees log time on, and set these fields
 | _Billing Rate per Day_ (`billing_rate_per_day`) | Billing rate for a whole day project, see [Billable Time](billable-time.md#whole-day-project) |
 | _Issue Tracker_ (`issue_tracker`) | Tracker of the issue keys in this project |
 | _Default Key_ (`default_key`) | Issue key that the time log gets when you select this project |
+| _Code Repository_ (`code_repository`) | GitHub repository of the code. Each **Task** of this project shows the issues and pull requests that mention it. If it is empty, a GitHub _Issue Tracker_ is used. See [Issue Trackers](issue-trackers.md#github-links-on-a-task). |
 
 If the _Project Type_ is "Internal", a new time log for this project gets the _Billable_ value "0%".
 

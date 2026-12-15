@@ -22,6 +22,9 @@ HEADERS = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "202
 # An installation access token is valid for one hour.
 TOKEN_CACHE_SECONDS = 50 * 60
 
+# The search API allows 30 requests per minute for the whole app.
+SEARCH_CACHE_SECONDS = 5 * 60
+
 
 def get_issue_title(repository: str, number: str) -> str:
 	"""Return the title of an issue or pull request in "owner/repo"."""
@@ -32,6 +35,34 @@ def get_issue_title(repository: str, number: str) -> str:
 
 	issue = request("GET", f"/repos/{repository}/issues/{number}", get_installation_token(repository))
 	return issue["title"]
+
+
+def search_issues(repository: str, text: str) -> list[dict]:
+	"""Return the issues and pull requests in "owner/repo" that contain the text.
+
+	Search matches titles and bodies, not branch names.
+	"""
+	cache_key = f"working_time:github_search:{repository}:{text}"
+	issues = frappe.cache.get_value(cache_key)
+	if issues is not None:
+		return issues
+
+	query = f'repo:{repository} "{text}"'
+	result = request("GET", "/search/issues", get_installation_token(repository), params={"q": query})
+	issues = [
+		{"title": item["title"], "url": item["html_url"], "state": get_state(item)} for item in result["items"]
+	]
+	frappe.cache.set_value(cache_key, issues, expires_in_sec=SEARCH_CACHE_SECONDS)
+	return issues
+
+
+def get_state(item: dict) -> str:
+	"""Return "open", "closed" or "merged"."""
+	pull_request = item.get("pull_request")
+	if pull_request and pull_request["merged_at"]:
+		return "merged"
+
+	return item["state"]
 
 
 def get_installation_token(repository: str) -> str:
@@ -68,9 +99,13 @@ def get_app_jwt() -> str:
 	return jwt.encode(payload, settings.get_password("github_private_key"), algorithm="RS256")
 
 
-def request(method: str, path: str, token: str) -> dict:
+def request(method: str, path: str, token: str, params: dict | None = None) -> dict:
 	response = requests.request(
-		method, f"{API_URL}{path}", headers={**HEADERS, "Authorization": f"Bearer {token}"}, timeout=10
+		method,
+		f"{API_URL}{path}",
+		headers={**HEADERS, "Authorization": f"Bearer {token}"},
+		timeout=10,
+		params=params,
 	)
 
 	try:

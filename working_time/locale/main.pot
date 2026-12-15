@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Working Time VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-12-15 16:04+0053\n"
-"PO-Revision-Date: 2026-12-15 16:04+0053\n"
+"POT-Creation-Date: 2026-12-15 16:36+0053\n"
+"PO-Revision-Date: 2026-12-15 16:36+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language-Team: hallo@alyf.de\n"
 "MIME-Version: 1.0\n"
@@ -379,7 +379,7 @@ msgstr ""
 msgid "Please select either a task or an issue key in row {0}, not both."
 msgstr ""
 
-#: working_time/github_client.py:59
+#: working_time/github_client.py:90
 #, python-brace-format
 msgid "Please set the GitHub App ID in {0}."
 msgstr ""
@@ -454,7 +454,7 @@ msgstr ""
 msgid "The date in row {0} is before the start date."
 msgstr ""
 
-#: working_time/github_client.py:31
+#: working_time/github_client.py:34
 #, python-brace-format
 msgid "The issue key {0} is not a GitHub issue number."
 msgstr ""
@@ -521,7 +521,7 @@ msgstr ""
 
 #. Name of a DocType
 #. Label of a Sidebar Item
-#: working_time/github_client.py:59
+#: working_time/github_client.py:90
 #: working_time/working_time/doctype/working_time_settings/working_time_settings.json:44
 #: working_time/working_time/sidebar/working_time/working_time.json:198
 msgid "Working Time Settings"

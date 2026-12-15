@@ -159,7 +159,7 @@ class IntegrationTestGitHubIssueTracker(IntegrationTestCase):
 		super().setUp()
 		frappe.cache.delete_value("working_time:github_installation_token:example-org")
 
-	def fake_github(self, method, url, headers, timeout):
+	def fake_github(self, method, url, headers, timeout, params):
 		path = url.removeprefix("https://api.github.com")
 		token = headers["Authorization"].removeprefix("Bearer ")
 		if path == "/repos/example-org/example-repo/installation":
