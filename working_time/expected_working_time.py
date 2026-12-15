@@ -14,7 +14,8 @@ def get_expected_working_time(
 	Another app can give the working time of each date with the hook `working_time_per_day`
 	(for example from an employment contract). On dates that it does not cover, Monday to Friday
 	are working days with `hours_per_day`. Holidays and leave have no expected working time.
-	A half day of leave halves it.
+	A half day of leave halves it. Leave of a type with "Deduct from Flexitime" keeps the
+	scheduled time, so that it reduces the flexitime balance.
 	"""
 	contract_time = get_contract_working_time(employee, from_date, to_date)
 	holidays = set(
@@ -32,6 +33,9 @@ def get_expected_working_time(
 			fields=["attendance_date", "status", "leave_type"],
 		)
 	}
+	deducting_leave_types = set(
+		frappe.get_all("Leave Type", filters={"deduct_from_flexitime": 1}, pluck="name")
+	)
 
 	days = {}
 	for offset in range((to_date - from_date).days + 1):
@@ -39,24 +43,33 @@ def get_expected_working_time(
 		attendance = attendance_by_date.get(current_date)
 		on_leave = bool(attendance and attendance.status == "On Leave")
 		half_day = bool(attendance and attendance.status == "Half Day" and attendance.leave_type)
+		deducts_from_flexitime = bool(attendance and attendance.leave_type in deducting_leave_types)
 		is_holiday = current_date in holidays
+		has_contract = current_date in contract_time
 
-		if current_date in contract_time:
+		if has_contract:
 			scheduled_time = contract_time[current_date]
 			is_scheduled = scheduled_time > 0
 		else:
 			is_scheduled = current_date.isoweekday() <= 5
 			scheduled_time = hours_per_day * 60 * 60 if is_scheduled else 0
 
-		is_working_day = is_scheduled and not on_leave and not is_holiday
-		expected_working_time = scheduled_time if is_working_day else 0
-		if half_day:
-			expected_working_time /= 2
+		if is_holiday:
+			expected_working_time = 0
+		elif deducts_from_flexitime:
+			expected_working_time = scheduled_time
+		elif on_leave:
+			expected_working_time = 0
+		elif half_day:
+			expected_working_time = scheduled_time / 2
+		else:
+			expected_working_time = scheduled_time
 
 		days[current_date] = frappe._dict(
 			on_leave=on_leave,
 			is_holiday=is_holiday,
-			is_working_day=is_working_day,
+			has_contract=has_contract,
+			is_working_day=is_scheduled and not on_leave and not is_holiday,
 			expected_working_time=expected_working_time,
 		)
 

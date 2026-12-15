@@ -69,8 +69,20 @@ The report _Expected and Actual Working Time_, the number cards and the month-en
 - If an employment contract covers the day, the contract gives the working time. A day with no working time in the contract is not a working day.
 - Without a contract, Monday to Friday are working days with the _Daily Working Hours_ of the report.
 - Holidays of the employee's holiday list and days of leave (**Attendance** with status "On Leave") are not working days. A half day of leave halves the expected working time.
+- If the **Leave Type** has _Deduct from Flexitime_ (`deduct_from_flexitime`), a day or half day of this leave keeps the full expected working time. Thus, the leave reduces the flexitime balance. The day is still not a working day, so the report does not mark it as _Not Plausible_.
 
 This app does not have employment contracts. Another app can give them with the hook `working_time_per_day`. The hook is a function `(employee: str, from_date: date, to_date: date) -> dict[date, float]` that returns the working time in seconds for each date that a contract covers. If more than one app sets the hook, the last one is used. [ERPNext Germany](https://github.com/alyf-de/erpnext_germany) sets it from its **Employment Contract**.
+
+## Flexitime
+
+The report _Expected and Actual Working Time_ shows the flexitime balance of the employee in the summary: _Opening Balance_, _Change_ and _Closing Balance_, in hours.
+
+- The balance starts at the last submitted **Flexitime Correction** before _From Date_. For each day after it, the report adds the difference between the actual and the expected working time.
+- A **Flexitime Correction** sets the balance at the end of its _Date_. Use it for the opening balance at go-live, an overtime payout or a yearly settlement. Each employee can have one submitted correction per date.
+- The balance needs an employment contract on each day after the correction. The report does not use _Daily Working Hours_ for the balance.
+- If there is no correction or no contract, the report shows a hint instead of the balance.
+
+To let employees take a day off against their overtime, create a **Leave Type** with _Deduct from Flexitime_.
 
 ## Notes on Time Logs
 

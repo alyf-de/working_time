@@ -1,5 +1,6 @@
 # Copyright (c) 2024, ALYF GmbH and contributors
 # For license information, please see license.txt
+from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 import frappe
@@ -11,6 +12,8 @@ from working_time.expected_working_time import get_expected_working_time
 
 if TYPE_CHECKING:
 	from erpnext.setup.doctype.employee.employee import Employee
+
+HOUR = 60 * 60
 
 
 def execute(filters):
@@ -30,7 +33,18 @@ def execute(filters):
 	if employee_doc.relieving_date:
 		to_date = min(to_date, employee_doc.relieving_date)
 
-	return get_columns(), list(get_data(employee, from_date, to_date, daily_working_hours, "working_time"))
+	# The balance starts after the last correction, so we need the days from there on
+	opening_correction = get_opening_correction(employee, from_date)
+	calculation_start = opening_correction.date + timedelta(days=1) if opening_correction else from_date
+	expected_days = get_expected_working_time(employee, calculation_start, to_date, daily_working_hours)
+	actual_by_date = get_actual_working_time(employee, calculation_start, to_date, "working_time")
+
+	data = list(get_data(expected_days, actual_by_date, from_date))
+	message, report_summary = get_balance_summary(
+		employee, opening_correction, expected_days, actual_by_date, from_date, to_date
+	)
+
+	return get_columns(), data, message, None, report_summary
 
 
 def get_columns():
@@ -87,19 +101,12 @@ def get_columns():
 	]
 
 
-def get_data(employee, from_date, to_date, daily_working_hours, fieldname):
-	expected_days = get_expected_working_time(employee, from_date, to_date, daily_working_hours)
+def get_data(expected_days: dict, actual_by_date: dict, from_date: date):
 	for current_date, day in expected_days.items():
-		actual_working_time = (
-			frappe.get_list(
-				"Working Time",
-				filters={"employee": employee, "date": current_date, "docstatus": 1},
-				fields=[{"SUM": fieldname, "as": "total"}],
-				as_list=True,
-			)[0][0]
-			or 0
-		)
+		if current_date < from_date:
+			continue
 
+		actual_working_time = actual_by_date.get(current_date, 0)
 		weekday = format_date(current_date, format="EEE", locale=frappe.local.lang)
 
 		yield (
@@ -112,3 +119,106 @@ def get_data(employee, from_date, to_date, daily_working_hours, fieldname):
 			actual_working_time - day.expected_working_time,
 			int(day.is_working_day and not actual_working_time),
 		)
+
+
+def get_actual_working_time(
+	employee: str, from_date: date, to_date: date, fieldname: str
+) -> dict[date, float]:
+	"""Return the total of `fieldname` of submitted **Working Time** for each date."""
+	return dict(
+		frappe.get_list(
+			"Working Time",
+			filters={"employee": employee, "date": ("between", (from_date, to_date)), "docstatus": 1},
+			fields=["date", {"SUM": fieldname, "as": "total"}],
+			group_by="date",
+			as_list=True,
+		)
+	)
+
+
+def get_opening_correction(employee: str, from_date: date):
+	"""Return the last submitted **Flexitime Correction** before `from_date`.
+
+	`execute` checks the permission to read the employee, so we don't check it again here.
+	"""
+	corrections = frappe.get_all(
+		"Flexitime Correction",
+		filters={"employee": employee, "date": ("<", from_date), "docstatus": 1},
+		fields=["date", "balance"],
+		order_by="date desc",
+		limit=1,
+	)
+	return corrections[0] if corrections else None
+
+
+def get_balance_summary(
+	employee: str,
+	opening_correction,
+	expected_days: dict,
+	actual_by_date: dict,
+	from_date: date,
+	to_date: date,
+):
+	"""Return a hint and the report summary with opening balance, change and closing balance.
+
+	The balance starts at the last correction before `from_date` and adds the daily differences.
+	A correction in the range sets the balance at the end of its date.
+	"""
+	if not opening_correction:
+		return (
+			_(
+				"To see the flexitime balance, create a Flexitime Correction with the balance at a date before the From Date."
+			),
+			None,
+		)
+
+	missing_contract_date = next(
+		(day for day, values in expected_days.items() if not values.has_contract), None
+	)
+	if missing_contract_date:
+		return (
+			_(
+				"No employment contract covers {0}. The flexitime balance needs a contract on each day after the last Flexitime Correction."
+			).format(frappe.format(missing_contract_date, "Date")),
+			None,
+		)
+
+	balance_by_date = dict(
+		frappe.get_all(
+			"Flexitime Correction",
+			filters=[
+				["employee", "=", employee],
+				["date", ">", opening_correction.date],
+				["date", "<=", to_date],
+				["docstatus", "=", 1],
+			],
+			fields=["date", "balance"],
+			as_list=True,
+		)
+	)
+
+	balance = opening_correction.balance * HOUR
+	opening_balance = balance
+	for current_date, day in expected_days.items():
+		if current_date == from_date:
+			opening_balance = balance
+
+		balance += actual_by_date.get(current_date, 0) - day.expected_working_time
+		if current_date in balance_by_date:
+			balance = balance_by_date[current_date] * HOUR
+
+	return None, [
+		get_summary_item(_("Opening Balance (Hours)"), opening_balance),
+		get_summary_item(_("Change (Hours)"), balance - opening_balance),
+		get_summary_item(_("Closing Balance (Hours)"), balance),
+	]
+
+
+def get_summary_item(label: str, seconds: float) -> dict:
+	hours = flt(seconds / HOUR, 2)
+	return {
+		"label": label,
+		"value": hours,
+		"datatype": "Float",
+		"indicator": "Green" if hours >= 0 else "Red",
+	}
