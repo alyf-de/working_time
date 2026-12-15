@@ -401,6 +401,36 @@ class TestWorkingTime(unittest.TestCase):
 		working_time.before_validate()
 		working_time.validate()
 
+	def test_warn_about_issue_key_without_issue_tracker(self):
+		working_time = self.get_working_time(
+			[
+				{
+					"from_time": "09:00:00",
+					"to_time": "10:00:00",
+					"is_break": 0,
+					"project": "Project A",
+					"key": "KEY-1",
+					"billable": "0%",
+				},
+			]
+		)
+		working_time.before_validate()
+
+		with patch("frappe.db.get_value", return_value=None), patch("frappe.msgprint") as msgprint:
+			working_time.validate()
+		msgprint.assert_called_once()
+
+		def get_issue_tracker(doctype, *args, **kwargs):
+			return "example.atlassian.net" if doctype == "Project" else None
+
+		working_time.time_logs[0].issue_tracker = None
+		with (
+			patch("frappe.db.get_value", side_effect=get_issue_tracker),
+			patch("frappe.msgprint") as msgprint,
+		):
+			working_time.validate()
+		msgprint.assert_not_called()
+
 	def test_billable_row_optional_with_task(self):
 		working_time = self.get_working_time(
 			[

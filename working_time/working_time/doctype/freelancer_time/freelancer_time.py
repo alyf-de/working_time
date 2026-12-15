@@ -46,6 +46,13 @@ class FreelancerTime(Document):
 
 			if log.issue_key and not log.issue_tracker:
 				log.issue_tracker = frappe.db.get_value("Project", log.project, "issue_tracker")
+				if not log.issue_tracker:
+					frappe.msgprint(
+						_(
+							"Row {0}: Project {1} has no Issue Tracker. The issue key {2} will not link to an issue."
+						).format(log.idx, frappe.bold(log.project), frappe.bold(log.issue_key)),
+						indicator="orange",
+					)
 
 			if task_not_in_project(log.task, log.project):
 				frappe.throw(

@@ -1,6 +1,8 @@
 # Copyright (c) 2023, ALYF GmbH and Contributors
 # See license.txt
 
+from unittest.mock import patch
+
 import frappe
 from frappe.tests import UnitTestCase
 
@@ -58,3 +60,27 @@ class TestFreelancerTime(UnitTestCase):
 			]
 		)
 		self.assertRaises(frappe.ValidationError, freelancer_time.validate)
+
+	def test_warn_about_issue_key_without_issue_tracker(self):
+		freelancer_time = self.get_freelancer_time(
+			[
+				{
+					"date": "2026-05-15",
+					"project": "Project A",
+					"duration": 3600,
+					"issue_key": "KEY-1",
+				},
+			]
+		)
+
+		with patch("frappe.db.get_value", return_value=None), patch("frappe.msgprint") as msgprint:
+			freelancer_time.validate()
+		msgprint.assert_called_once()
+
+		freelancer_time.time_logs[0].issue_tracker = None
+		with (
+			patch("frappe.db.get_value", return_value="example.atlassian.net"),
+			patch("frappe.msgprint") as msgprint,
+		):
+			freelancer_time.validate()
+		msgprint.assert_not_called()

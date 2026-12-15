@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Working Time VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-12-15 03:59+0053\n"
+"POT-Creation-Date: 2026-12-15 13:30+0053\n"
 "PO-Revision-Date: 2026-03-27 14:57+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language-Team: hallo@alyf.de\n"
@@ -313,7 +313,7 @@ msgstr "Maximale produktive Arbeitszeit pro Tag"
 msgid "Min Rest Between Days"
 msgstr "Mindest-Ruhezeit zwischen Tagen"
 
-#: working_time/working_time/doctype/working_time/working_time.py:193
+#: working_time/working_time/doctype/working_time/working_time.py:200
 msgid "Missing Time Log"
 msgstr "Fehlender Zeiteintrag"
 
@@ -351,7 +351,7 @@ msgstr "Bezahlte Arbeitszeit"
 msgid "Please add a task, issue key, or external note to billable row {0}"
 msgstr "Bitte eine Anfrage, einen Issue-Key oder eine externe Notiz zur abrechenbaren Zeile {0} hinzufügen"
 
-#: working_time/working_time/doctype/working_time/working_time.py:190
+#: working_time/working_time/doctype/working_time/working_time.py:197
 #, python-brace-format
 msgid "Please add at least one time log for the whole day project {0}."
 msgstr "Bitte mindestens einen Zeiteintrag für das Ganztagesprojekt {0} hinzufügen."
@@ -372,12 +372,12 @@ msgstr "Bitte in Zeile {0} entweder eine Anfrage oder einen Issue-Key auswählen
 msgid "Productive Time"
 msgstr "Produktive Arbeitszeit"
 
-#: working_time/working_time/doctype/working_time/working_time.py:122
+#: working_time/working_time/doctype/working_time/working_time.py:129
 #, python-brace-format
 msgid "Productive time ({0}) exceeds the maximum allowed ({1}) per day"
 msgstr "Produktive Arbeitszeit ({0}) überschreitet die maximal erlaubte ({1}) pro Tag"
 
-#: working_time/working_time/doctype/working_time/working_time.py:135
+#: working_time/working_time/doctype/working_time/working_time.py:142
 #, python-brace-format
 msgid "Productive time of {0} or more requires at least {1} of break time"
 msgstr "Produktive Arbeitszeit von {0} oder mehr benötigt mindestens {1} Pausenzeit"
@@ -402,10 +402,16 @@ msgstr "Erinnerung: Arbeitszeit einreichen"
 msgid "Required Break Minutes"
 msgstr "Erforderliche Pausenminuten"
 
-#: working_time/working_time/doctype/working_time/working_time.py:179
+#: working_time/working_time/doctype/working_time/working_time.py:186
 #, python-brace-format
 msgid "Rest time since previous day ({0}) is less than the required minimum ({1})"
 msgstr "Die Ruhezeit seit dem Vortag ({0}) ist kürzer als das erforderliche Minimum ({1})"
+
+#: working_time/working_time/doctype/freelancer_time/freelancer_time.py:52
+#: working_time/working_time/doctype/working_time/working_time.py:76
+#, python-brace-format
+msgid "Row {0}: Project {1} has no Issue Tracker. The issue key {2} will not link to an issue."
+msgstr "Zeile {0}: Projekt {1} hat keinen Issue-Tracker. Der Issue-Key {2} wird nicht mit einem Issue verknüpft."
 
 #. Label of the site_url (Data) field in DocType 'Issue Tracker'
 #: working_time/working_time/doctype/issue_tracker/issue_tracker.json:23
@@ -431,8 +437,8 @@ msgstr "Das Datum in Zeile {0} liegt nach dem Enddatum."
 msgid "The date in row {0} is before the start date."
 msgstr "Das Datum in Zeile {0} liegt vor dem Startdatum."
 
-#: working_time/working_time/doctype/freelancer_time/freelancer_time.py:52
-#: working_time/working_time/doctype/working_time/working_time.py:76
+#: working_time/working_time/doctype/freelancer_time/freelancer_time.py:59
+#: working_time/working_time/doctype/working_time/working_time.py:83
 #, python-brace-format
 msgid "The task in row {0} does not belong to project {1}."
 msgstr "Die Anfrage in Zeile {0} gehört nicht zum Projekt {1}."
@@ -501,12 +507,12 @@ msgstr "Arbeitszeit Zusammenfassung"
 msgid "e.g. your-domain.atlassian.net"
 msgstr "z.B. your-domain.atlassian.net"
 
-#: working_time/working_time/doctype/working_time/working_time.py:103
+#: working_time/working_time/doctype/working_time/working_time.py:110
 #, python-brace-format
 msgid "{0} is a blocked day according to the Working Time Policy"
 msgstr "{0} ist laut Arbeitszeitrichtlinie ein gesperrter Tag"
 
-#: working_time/working_time/doctype/working_time/working_time.py:111
+#: working_time/working_time/doctype/working_time/working_time.py:118
 #, python-brace-format
 msgid "{0} is a holiday according to your holiday list"
 msgstr "{0} ist laut Ihrer Feiertagsliste ein Feiertag"

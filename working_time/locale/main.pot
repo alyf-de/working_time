@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Working Time VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-12-15 03:59+0053\n"
-"PO-Revision-Date: 2026-12-15 03:59+0053\n"
+"POT-Creation-Date: 2026-12-15 13:30+0053\n"
+"PO-Revision-Date: 2026-12-15 13:30+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language-Team: hallo@alyf.de\n"
 "MIME-Version: 1.0\n"
@@ -303,7 +303,7 @@ msgstr ""
 msgid "Min Rest Between Days"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:193
+#: working_time/working_time/doctype/working_time/working_time.py:200
 msgid "Missing Time Log"
 msgstr ""
 
@@ -341,7 +341,7 @@ msgstr ""
 msgid "Please add a task, issue key, or external note to billable row {0}"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:190
+#: working_time/working_time/doctype/working_time/working_time.py:197
 #, python-brace-format
 msgid "Please add at least one time log for the whole day project {0}."
 msgstr ""
@@ -362,12 +362,12 @@ msgstr ""
 msgid "Productive Time"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:122
+#: working_time/working_time/doctype/working_time/working_time.py:129
 #, python-brace-format
 msgid "Productive time ({0}) exceeds the maximum allowed ({1}) per day"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:135
+#: working_time/working_time/doctype/working_time/working_time.py:142
 #, python-brace-format
 msgid "Productive time of {0} or more requires at least {1} of break time"
 msgstr ""
@@ -392,9 +392,15 @@ msgstr ""
 msgid "Required Break Minutes"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:179
+#: working_time/working_time/doctype/working_time/working_time.py:186
 #, python-brace-format
 msgid "Rest time since previous day ({0}) is less than the required minimum ({1})"
+msgstr ""
+
+#: working_time/working_time/doctype/freelancer_time/freelancer_time.py:52
+#: working_time/working_time/doctype/working_time/working_time.py:76
+#, python-brace-format
+msgid "Row {0}: Project {1} has no Issue Tracker. The issue key {2} will not link to an issue."
 msgstr ""
 
 #. Label of the site_url (Data) field in DocType 'Issue Tracker'
@@ -421,8 +427,8 @@ msgstr ""
 msgid "The date in row {0} is before the start date."
 msgstr ""
 
-#: working_time/working_time/doctype/freelancer_time/freelancer_time.py:52
-#: working_time/working_time/doctype/working_time/working_time.py:76
+#: working_time/working_time/doctype/freelancer_time/freelancer_time.py:59
+#: working_time/working_time/doctype/working_time/working_time.py:83
 #, python-brace-format
 msgid "The task in row {0} does not belong to project {1}."
 msgstr ""
@@ -491,12 +497,12 @@ msgstr ""
 msgid "e.g. your-domain.atlassian.net"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:103
+#: working_time/working_time/doctype/working_time/working_time.py:110
 #, python-brace-format
 msgid "{0} is a blocked day according to the Working Time Policy"
 msgstr ""
 
-#: working_time/working_time/doctype/working_time/working_time.py:111
+#: working_time/working_time/doctype/working_time/working_time.py:118
 #, python-brace-format
 msgid "{0} is a holiday according to your holiday list"
 msgstr ""
