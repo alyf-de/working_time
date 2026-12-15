@@ -5,8 +5,10 @@ from unittest.mock import patch
 
 import frappe
 from frappe.tests import IntegrationTestCase
+from frappe.utils.password import Auth
 
 from working_time.issue_utils import get_issue_url
+from working_time.patches import rename_jira_site_to_issue_tracker
 
 COMPANY = "_Test Company 1"
 DATE = "2026-05-15"
@@ -60,6 +62,16 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 		self.assertEqual(get_issue_url(OLD_TRACKER, "ABC-1"), f"https://{OLD_TRACKER}/browse/ABC-1")
 		self.assertIsNone(get_issue_url(OLD_TRACKER, None))
 		self.assertIsNone(get_issue_url(None, "ABC-1"))
+
+	def test_rename_patch_keeps_api_token(self):
+		frappe.qb.update(Auth).set(Auth.doctype, "Jira Site").where(
+			(Auth.doctype == "Issue Tracker") & (Auth.name == OLD_TRACKER)
+		).run()
+
+		rename_jira_site_to_issue_tracker.execute()
+
+		tracker = frappe.get_doc("Issue Tracker", OLD_TRACKER)
+		self.assertEqual(tracker.get_password("api_token"), "secret")
 
 	def test_log_with_key_gets_issue_tracker_of_project(self):
 		freelancer_time = self.get_freelancer_time()
