@@ -1,8 +1,8 @@
-Timetracking and Attendance in ERPNext, integrated with Jira
+Timetracking and Attendance in ERPNext, integrated with Jira and GitHub
 
 ## Who is this for?
 
-Companies that use ERPNext for time tracking and billing, with optional Atlassian Jira integration.
+Companies that use ERPNext for time tracking and billing, with optional Atlassian Jira and GitHub integration.
 
 ## Features
 
@@ -35,6 +35,7 @@ Companies that use ERPNext for time tracking and billing, with optional Atlassia
 
 - Create an **Issue Tracker** with _Type_ "Jira", enter your _Site URL_, _Username_ and a non-scoped _API Token_
   (scoped API tokens are not supported)
+- Or create an **Issue Tracker** with _Type_ "GitHub" and the _Site URL_ of one repository, for example "github.com/owner/repo". See [GitHub](#github).
 - Enable _Ignore Employee Time Overlap_ and _Ignore User Time Overlap_ in **Projects Settings**
 - Open or create an ERPNext **Project**
     - Link it to your **Issue Tracker**
@@ -149,7 +150,20 @@ On submit, **Timesheet Detail** _Description_ uses **Task** _Subject_ and the ta
 
 On save, a row with an _Issue Key_ gets the _Issue Tracker_ of its **Project**. The row keeps this value, also when the **Project** changes to another **Issue Tracker** later. Thus, old keys continue to refer to the old tracker, also in amended documents. When you change the _Project_ of a row, the form clears its _Issue Tracker_.
 
+For an **Issue Tracker** with _Type_ "GitHub", the _Issue Key_ is the number of an issue or pull request, for example "123".
+
 Rows with only an internal note are rejected on billable rows. Billable time is rounded to 5-minute increments when **Timesheets** are created on submit.
+
+## GitHub
+
+One private GitHub App gives access to all repositories of your organization:
+
+1. Create a private GitHub App in your organization. Give it read-only access to _Issues_, _Pull requests_ and _Metadata_. A webhook is not necessary.
+2. Install the app in your organization with "All repositories".
+3. Generate a private key for the app.
+4. In **Working Time Settings**, enter the _GitHub App ID_ and paste the content of the private key file into _GitHub Private Key_.
+
+A private GitHub App can only be installed on the account that owns it. Thus, repositories of other organizations are not supported.
 
 ## Further Reading
 

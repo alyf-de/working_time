@@ -184,9 +184,27 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link"
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "icon": "settings",
+   "indent": 0,
+   "is_default_module": 0,
+   "item_type": "DocType",
+   "keep_closed": 0,
+   "label": "Working Time Settings",
+   "link_doctype": "DocType",
+   "link_to": "Working Time Settings",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-12-15 08:56:44.564704",
+ "modified": "2026-12-15 19:23:42.003062",
  "modified_by": "Administrator",
  "module": "Working Time",
  "name": "Working Time",
