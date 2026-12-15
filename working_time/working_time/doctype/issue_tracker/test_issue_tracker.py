@@ -181,6 +181,13 @@ class IntegrationTestGitHubIssueTracker(IntegrationTestCase):
 		)
 		self.assertRaises(frappe.ValidationError, tracker.insert)
 
+	def test_issue_key_must_be_a_number(self):
+		with patch("working_time.github_client.requests.request", side_effect=self.fake_github) as request:
+			for key in ("../../other-repo/issues/1", "0", "#123", "12a"):
+				self.assertRaises(frappe.ValidationError, get_issue_title, GITHUB_TRACKER, key)
+
+		request.assert_not_called()
+
 	def test_get_issue_url(self):
 		self.assertEqual(get_issue_url(GITHUB_TRACKER, "123"), f"https://{GITHUB_TRACKER}/issues/123")
 

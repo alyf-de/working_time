@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Working Time VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-12-15 14:53+0053\n"
+"POT-Creation-Date: 2026-12-15 16:04+0053\n"
 "PO-Revision-Date: 2026-03-27 14:57+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language-Team: hallo@alyf.de\n"
@@ -389,7 +389,7 @@ msgstr "Bitte negative Dauer in Zeile {0} korrigieren"
 msgid "Please select either a task or an issue key in row {0}, not both."
 msgstr "Bitte in Zeile {0} entweder eine Anfrage oder einen Issue-Key auswählen, nicht beides."
 
-#: working_time/github_client.py:53
+#: working_time/github_client.py:59
 #, python-brace-format
 msgid "Please set the GitHub App ID in {0}."
 msgstr "Bitte tragen Sie die GitHub App ID in {0} ein."
@@ -464,6 +464,11 @@ msgstr "Das Datum in Zeile {0} liegt nach dem Enddatum."
 msgid "The date in row {0} is before the start date."
 msgstr "Das Datum in Zeile {0} liegt vor dem Startdatum."
 
+#: working_time/github_client.py:31
+#, python-brace-format
+msgid "The issue key {0} is not a GitHub issue number."
+msgstr "Der Issue-Key {0} ist keine GitHub-Issue-Nummer."
+
 #: working_time/working_time/doctype/freelancer_time/freelancer_time.py:59
 #: working_time/working_time/doctype/working_time/working_time.py:83
 #, python-brace-format
@@ -526,7 +531,7 @@ msgstr "Arbeitszeitrichtlinie"
 
 #. Name of a DocType
 #. Label of a Sidebar Item
-#: working_time/github_client.py:53
+#: working_time/github_client.py:59
 #: working_time/working_time/doctype/working_time_settings/working_time_settings.json:44
 #: working_time/working_time/sidebar/working_time/working_time.json:198
 msgid "Working Time Settings"

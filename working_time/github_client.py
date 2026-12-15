@@ -8,6 +8,7 @@ repositories", gives read access to all repositories of the organization.
 **Working Time Settings** holds the App ID and the private key.
 """
 
+import re
 import time
 
 import frappe
@@ -24,6 +25,11 @@ TOKEN_CACHE_SECONDS = 50 * 60
 
 def get_issue_title(repository: str, number: str) -> str:
 	"""Return the title of an issue or pull request in "owner/repo"."""
+	# The token can read all repositories of the owner, so a key like
+	# "../other-repo/issues/1" must not reach the URL.
+	if not re.fullmatch(r"[1-9][0-9]*", number):
+		frappe.throw(_("The issue key {0} is not a GitHub issue number.").format(frappe.bold(number)))
+
 	issue = request("GET", f"/repos/{repository}/issues/{number}", get_installation_token(repository))
 	return issue["title"]
 
