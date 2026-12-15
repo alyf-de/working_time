@@ -7,6 +7,7 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "type",
   "site_url",
   "column_break_2",
   "username",
@@ -42,14 +43,24 @@
   {
    "fieldname": "column_break_4",
    "fieldtype": "Column Break"
+  },
+  {
+   "default": "Jira",
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "Jira",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2023-01-30 10:13:44.680028",
+ "modified": "2026-12-15 08:25:03.208377",
  "modified_by": "Administrator",
  "module": "Working Time",
- "name": "Jira Site",
+ "name": "Issue Tracker",
  "owner": "Administrator",
  "permissions": [
   {
@@ -65,7 +76,9 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
+ "states": [],
  "title_field": "site_url"
 }

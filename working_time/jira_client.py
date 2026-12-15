@@ -7,16 +7,17 @@ import json
 import frappe
 import requests
 from frappe import _
+from frappe.model.document import Document
 from requests.auth import HTTPBasicAuth
 
 
 class JiraClient:
-	def __init__(self, jira_site: str) -> None:
-		jira_site = frappe.get_doc("Jira Site", jira_site)
-
-		self.url = f"https://{jira_site.name}"
+	def __init__(self, issue_tracker: Document) -> None:
+		self.url = f"https://{issue_tracker.name}"
 		self.session = requests.Session()
-		self.session.auth = HTTPBasicAuth(jira_site.username, jira_site.get_password(fieldname="api_token"))
+		self.session.auth = HTTPBasicAuth(
+			issue_tracker.username, issue_tracker.get_password(fieldname="api_token")
+		)
 		self.session.headers = {"Accept": "application/json"}
 
 	def get(self, url: str, params=None):

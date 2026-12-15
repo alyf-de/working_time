@@ -9,7 +9,7 @@ from frappe.model.docstatus import DocStatus
 from frappe.model.document import Document
 from frappe.utils.data import date_diff
 
-from working_time.jira_utils import get_jira_issue_url
+from working_time.issue_utils import get_issue_url
 from working_time.timesheet_utils import get_description
 from working_time.working_time.doctype.working_time.working_time import (
 	FIVE_MINUTES,
@@ -36,13 +36,16 @@ class FreelancerTime(Document):
 
 			if log.task and log.issue_key:
 				frappe.throw(
-					_("Please select either a task or a Jira key in row {0}, not both.").format(log.idx)
+					_("Please select either a task or an issue key in row {0}, not both.").format(log.idx)
 				)
 
 			if not log.task and not log.issue_key and not has_external_note(log.note):
 				frappe.throw(
-					_("Please add a task, Jira key, or external note to billable row {0}").format(log.idx)
+					_("Please add a task, issue key, or external note to billable row {0}").format(log.idx)
 				)
+
+			if log.issue_key and not log.issue_tracker:
+				log.issue_tracker = frappe.db.get_value("Project", log.project, "issue_tracker")
 
 			if task_not_in_project(log.task, log.project):
 				frappe.throw(
@@ -63,10 +66,10 @@ class FreelancerTime(Document):
 				costing_rate = get_rate_and_currency(self.owner, log.date)
 				billing_hours = hours = math.ceil(log.duration / FIVE_MINUTES) * FIVE_MINUTES / ONE_HOUR
 
-				company, customer, billing_rate, jira_site = frappe.get_value(
+				company, customer, billing_rate = frappe.get_value(
 					"Project",
 					log.project,
-					["company", "customer", "billing_rate", "jira_site"],
+					["company", "customer", "billing_rate"],
 				)
 				customer_note, internal_note = parse_note(log.note)
 
@@ -88,11 +91,11 @@ class FreelancerTime(Document):
 								"billing_hours": billing_hours,
 								"description": get_description(
 									task=log.task,
-									jira_site=jira_site,
+									issue_tracker=log.issue_tracker,
 									key=log.issue_key,
 									note=customer_note,
 								),
-								"jira_issue_url": get_jira_issue_url(jira_site, log.issue_key),
+								"issue_url": get_issue_url(log.issue_tracker, log.issue_key),
 							}
 						],
 						"note": internal_note,

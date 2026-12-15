@@ -100,6 +100,9 @@ frappe.ui.form.on("Working Time Log", {
 		}
 	},
 	project: function (frm, cdt, cdn) {
+		// The server sets the Issue Tracker of the new project on save.
+		frappe.model.set_value(cdt, cdn, "issue_tracker", "");
+
 		// set billable time to 0% if Project is of Type "Internal", reset to 100% otherwise
 		const child = locals[cdt][cdn];
 		frappe.db

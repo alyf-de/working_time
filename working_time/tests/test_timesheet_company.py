@@ -51,7 +51,7 @@ class IntegrationTestTimesheetCompany(IntegrationTestCase):
 			hours=1,
 			billing_hours=0,
 			description="Test",
-			jira_issue_url=None,
+			issue_url=None,
 			internal_notes=[],
 		)
 

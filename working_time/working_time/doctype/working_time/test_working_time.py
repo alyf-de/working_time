@@ -92,7 +92,7 @@ class TestWorkingTime(unittest.TestCase):
 		self.assertEqual(project_b["internal_notes"], [])
 		self.assertEqual(project_b["customer_notes"], ["Customer Note 1"])
 
-	def test_aggregate_time_logs_without_jira_site(self):
+	def test_aggregate_time_logs_without_issue_tracker(self):
 		logs = [
 			_dict(
 				project="Project A",
@@ -176,7 +176,7 @@ class TestWorkingTime(unittest.TestCase):
 		):
 			self.assertFalse(task_not_in_project("TASK-1", "Project A"))
 
-	def test_get_description_without_jira_site(self):
+	def test_get_description_without_issue_tracker(self):
 		self.assertEqual(get_description(key="KEY-1"), "KEY-1")
 		self.assertEqual(get_description(key="KEY-1", note="extra"), "KEY-1:\n\nextra")
 		self.assertEqual(get_description(note="note"), "note")
@@ -200,7 +200,7 @@ class TestWorkingTime(unittest.TestCase):
 		):
 			self.assertEqual(get_description(task="TASK-1"), "TASK-1")
 
-	def test_task_and_jira_key_are_exclusive(self):
+	def test_task_and_issue_key_are_exclusive(self):
 		working_time = self.get_working_time(
 			[
 				{
@@ -374,7 +374,7 @@ class TestWorkingTime(unittest.TestCase):
 		working_time.before_validate()
 		working_time.validate()
 
-	def test_note_optional_with_jira_key(self):
+	def test_note_optional_with_issue_key(self):
 		working_time = self.get_working_time(
 			[
 				{
@@ -406,7 +406,7 @@ class TestWorkingTime(unittest.TestCase):
 		working_time.before_validate()
 		working_time.validate()
 
-	def test_billable_row_requires_task_jira_key_or_external_note(self):
+	def test_billable_row_requires_task_issue_key_or_external_note(self):
 		working_time = self.get_working_time(
 			[
 				{
