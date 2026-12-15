@@ -64,7 +64,7 @@ German users can read [this article](https://www.kanzlei-chevalier.de/blog/diens
 Submit the **Working Time** at the end of the day. On submit, the app does these steps:
 
 - It creates draft **Timesheets** for the rows with a project. See [Billable Time](billable-time.md).
-- It creates and submits an **Attendance** for the day. The status is "Present" if _Paid Working Time_ is more than 3 hours and 44 minutes. Else the status is "Half Day". If an **Attendance** for the day exists, the app links it to the **Working Time** and does not change it.
+- It creates and submits an **Attendance** for the day. The status is "Present" if _Paid Working Time_ is more than 3 hours, 44 minutes and 15 seconds. Else the status is "Half Day". If an **Attendance** for the day exists, the app links it to the **Working Time** and does not change it.
 
 If the employee has a **Working Time Policy**, the app checks it on save. See [Working Time Policy](working-time-policy.md).
 
