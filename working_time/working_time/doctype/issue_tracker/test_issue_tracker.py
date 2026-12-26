@@ -159,6 +159,15 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 
 		self.assertRaises(frappe.ValidationError, get_issue_title, OLD_TRACKER, "ABC-1")
 
+	@responses.activate
+	@patch("working_time.jira_client.get_cloud_id", return_value=JIRA_CLOUD_ID)
+	def test_issue_key_must_be_a_jira_key(self, get_cloud_id):
+		other_site = "../../../../../other-cloud-id/rest/api/2/issue/ABC-1"
+		for key in (other_site, "ABC-1/../ABC-2", "ABC-1?expand=names", "ABC"):
+			self.assertRaises(frappe.ValidationError, get_issue_title, OLD_TRACKER, key)
+
+		self.assertEqual(len(responses.calls), 0)
+
 
 class IntegrationTestGitHubIssueTracker(IntegrationTestCase):
 	@classmethod
