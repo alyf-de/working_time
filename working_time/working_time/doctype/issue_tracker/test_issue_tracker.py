@@ -5,6 +5,7 @@ from unittest.mock import MagicMock, patch
 
 import frappe
 import jwt
+import responses
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from frappe.tests import IntegrationTestCase
@@ -19,6 +20,7 @@ OLD_TRACKER = "old-tracker.example.com"
 NEW_TRACKER = "new-tracker.example.com"
 GITHUB_TRACKER = "github.com/example-org/example-repo"
 GITHUB_APP_ID = "12345"
+JIRA_CLOUD_ID = "11111111-2222-3333-4444-555555555555"
 
 
 class IntegrationTestIssueTracker(IntegrationTestCase):
@@ -132,6 +134,22 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 		self.assertEqual(timesheet.time_logs[0].issue_url, f"https://{OLD_TRACKER}/browse/ABC-1")
 		self.assertEqual(timesheet.time_logs[0].description, "Fix login (ABC-1)")
 		get_issue_summary.assert_called_once_with("ABC-1")
+
+	@responses.activate
+	def test_jira_title_comes_from_api_gateway(self):
+		# An API token with scopes does not work on the site URL.
+		frappe.cache.delete_value(f"working_time:jira_cloud_id:{OLD_TRACKER}")
+		tenant_info_url = f"https://{OLD_TRACKER}/_edge/tenant_info"
+		issue_url = f"https://api.atlassian.com/ex/jira/{JIRA_CLOUD_ID}/rest/api/2/issue/ABC-1"
+		responses.get(tenant_info_url, json={"cloudId": JIRA_CLOUD_ID})
+		responses.get(issue_url, json={"fields": {"summary": "Fix login"}})
+
+		self.assertEqual(get_issue_title(OLD_TRACKER, "ABC-1"), "Fix login")
+		self.assertEqual(get_issue_title(OLD_TRACKER, "ABC-1"), "Fix login")
+
+		# The second lookup uses the cached cloud ID.
+		responses.assert_call_count(tenant_info_url, 1)
+		responses.assert_call_count(f"{issue_url}?fields=summary", 2)
 
 
 class IntegrationTestGitHubIssueTracker(IntegrationTestCase):
