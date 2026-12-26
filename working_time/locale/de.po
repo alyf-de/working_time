@@ -7,11 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Working Time VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-<<<<<<< HEAD
-"POT-Creation-Date: 2026-06-11 17:09+0053\n"
-=======
 "POT-Creation-Date: 2026-12-26 02:55+0053\n"
->>>>>>> fdef73a (feat: support Jira API tokens with scopes (#58))
 "PO-Revision-Date: 2026-03-27 14:57+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language-Team: hallo@alyf.de\n"
@@ -126,24 +122,11 @@ msgstr "Pause"
 msgid "Break Time"
 msgstr "Pausenzeit"
 
-<<<<<<< HEAD
-=======
-#: working_time/working_time/report/expected_and_actual_working_time/expected_and_actual_working_time.py:212
-msgctxt "Flexitime"
-msgid "Change"
-msgstr "Veränderung"
-
-#: working_time/working_time/report/expected_and_actual_working_time/expected_and_actual_working_time.py:213
-msgctxt "Flexitime"
-msgid "Closing Balance"
-msgstr "Endsaldo"
-
-#: working_time/jira_client.py:74
+#: working_time/jira_client.py:73
 #, python-brace-format
 msgid "Could not get the cloud ID of {0}. Make sure that it is a Jira Cloud site."
 msgstr "Die Cloud-ID von {0} konnte nicht abgerufen werden. Bitte stellen Sie sicher, dass es eine Jira-Cloud-Site ist."
 
->>>>>>> fdef73a (feat: support Jira API tokens with scopes (#58))
 #. Label of a number card in the Time Tracking Workspace
 #: working_time/working_time/workspace/time_tracking/time_tracking.json
 msgid "Daily Billable Time (this month)"
@@ -388,33 +371,13 @@ msgstr "Das Datum in Zeile {0} liegt nach dem Enddatum."
 msgid "The date in row {0} is before the start date."
 msgstr "Das Datum in Zeile {0} liegt vor dem Startdatum."
 
-<<<<<<< HEAD
-#. Label of a Duration field in DocType 'Freelancer Time'
-#: working_time/working_time/doctype/freelancer_time/freelancer_time.json
-=======
-#: working_time/github_client.py:34
-#, python-brace-format
-msgid "The issue key {0} is not a GitHub issue number."
-msgstr "Der Issue-Key {0} ist keine GitHub-Issue-Nummer."
-
-#: working_time/jira_client.py:51
+#: working_time/jira_client.py:50
 #, python-brace-format
 msgid "The issue key {0} is not a Jira issue key."
 msgstr "Der Issue-Key {0} ist kein Jira-Issue-Key."
 
-#: working_time/working_time/doctype/freelancer_time/freelancer_time.py:59
-#: working_time/working_time/doctype/working_time/working_time.py:83
-#, python-brace-format
-msgid "The task in row {0} does not belong to project {1}."
-msgstr "Die Anfrage in Zeile {0} gehört nicht zum Projekt {1}."
-
-#: working_time/working_time/report/expected_and_actual_working_time/expected_and_actual_working_time.py:170
-msgid "To see the flexitime balance, create a Flexitime Correction with the balance at a date before the From Date."
-msgstr "Um den Gleitzeitsaldo zu sehen, erstellen Sie eine Gleitzeitkorrektur mit dem Saldo an einem Datum vor dem Von-Datum."
-
-#. Label of the total_duration (Duration) field in DocType 'Freelancer Time'
-#: working_time/working_time/doctype/freelancer_time/freelancer_time.json:63
->>>>>>> fdef73a (feat: support Jira API tokens with scopes (#58))
+#. Label of a Duration field in DocType 'Freelancer Time'
+#: working_time/working_time/doctype/freelancer_time/freelancer_time.json
 msgid "Total Duration"
 msgstr "Gesamtdauer"
 

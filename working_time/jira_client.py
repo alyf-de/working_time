@@ -15,15 +15,10 @@ API_GATEWAY_URL = "https://api.atlassian.com/ex/jira"
 
 
 class JiraClient:
-<<<<<<< HEAD
 	def __init__(self, jira_site: str) -> None:
 		jira_site = frappe.get_doc("Jira Site", jira_site)
 
-		self.url = f"https://{jira_site.name}"
-=======
-	def __init__(self, issue_tracker: Document) -> None:
-		self.url = f"{API_GATEWAY_URL}/{get_cloud_id(issue_tracker.name)}"
->>>>>>> fdef73a (feat: support Jira API tokens with scopes (#58))
+		self.url = f"{API_GATEWAY_URL}/{get_cloud_id(jira_site.name)}"
 		self.session = requests.Session()
 		self.session.auth = HTTPBasicAuth(jira_site.username, jira_site.get_password(fieldname="api_token"))
 		self.session.headers = {"Accept": "application/json"}
