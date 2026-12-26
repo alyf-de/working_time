@@ -40,6 +40,7 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 
 	def setUp(self):
 		super().setUp()
+		frappe.cache.delete_value(f"working_time:jira_cloud_id:{OLD_TRACKER}")
 		self.project = (
 			frappe.get_doc(
 				{
@@ -123,8 +124,9 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 		self.assertEqual(freelancer_time.time_logs[0].issue_tracker, OLD_TRACKER)
 		self.assertEqual(amended.time_logs[0].issue_tracker, OLD_TRACKER)
 
+	@patch("working_time.jira_client.get_cloud_id", return_value=JIRA_CLOUD_ID)
 	@patch("working_time.issue_utils.JiraClient.get_issue_summary", return_value="Fix login")
-	def test_timesheet_uses_issue_tracker_of_log(self, get_issue_summary):
+	def test_timesheet_uses_issue_tracker_of_log(self, get_issue_summary, get_cloud_id):
 		freelancer_time = self.get_freelancer_time().insert()
 		frappe.db.set_value("Project", self.project, "issue_tracker", NEW_TRACKER)
 
@@ -134,11 +136,11 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 		self.assertEqual(timesheet.time_logs[0].issue_url, f"https://{OLD_TRACKER}/browse/ABC-1")
 		self.assertEqual(timesheet.time_logs[0].description, "Fix login (ABC-1)")
 		get_issue_summary.assert_called_once_with("ABC-1")
+		get_cloud_id.assert_called_once_with(OLD_TRACKER)
 
 	@responses.activate
 	def test_jira_title_comes_from_api_gateway(self):
 		# An API token with scopes does not work on the site URL.
-		frappe.cache.delete_value(f"working_time:jira_cloud_id:{OLD_TRACKER}")
 		tenant_info_url = f"https://{OLD_TRACKER}/_edge/tenant_info"
 		issue_url = f"https://api.atlassian.com/ex/jira/{JIRA_CLOUD_ID}/rest/api/2/issue/ABC-1"
 		responses.get(tenant_info_url, json={"cloudId": JIRA_CLOUD_ID})
