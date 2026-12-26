@@ -58,8 +58,16 @@ def get_cloud_id(site_url: str) -> str:
 	if cloud_id:
 		return cloud_id
 
-	response = requests.get(f"https://{site_url}/_edge/tenant_info", timeout=10)
-	response.raise_for_status()
-	cloud_id = response.json()["cloudId"]
+	try:
+		response = requests.get(f"https://{site_url}/_edge/tenant_info", timeout=10)
+		response.raise_for_status()
+		cloud_id = response.json()["cloudId"]
+	except requests.RequestException:
+		frappe.throw(
+			_("Could not get the cloud ID of {0}. Make sure that it is a Jira Cloud site.").format(
+				frappe.bold(site_url)
+			)
+		)
+
 	frappe.cache.set_value(cache_key, cloud_id)
 	return cloud_id

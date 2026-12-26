@@ -153,6 +153,12 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 		responses.assert_call_count(tenant_info_url, 1)
 		responses.assert_call_count(f"{issue_url}?fields=summary", 2)
 
+	@responses.activate
+	def test_cloud_id_lookup_failure_is_a_validation_error(self):
+		responses.get(f"https://{OLD_TRACKER}/_edge/tenant_info", status=404)
+
+		self.assertRaises(frappe.ValidationError, get_issue_title, OLD_TRACKER, "ABC-1")
+
 
 class IntegrationTestGitHubIssueTracker(IntegrationTestCase):
 	@classmethod
