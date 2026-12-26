@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Working Time VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-12-26 01:11+0053\n"
+"POT-Creation-Date: 2026-12-26 02:55+0053\n"
 "PO-Revision-Date: 2026-03-27 14:57+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language-Team: hallo@alyf.de\n"
@@ -140,7 +140,7 @@ msgctxt "Flexitime"
 msgid "Closing Balance"
 msgstr "Endsaldo"
 
-#: working_time/jira_client.py:73
+#: working_time/jira_client.py:74
 #, python-brace-format
 msgid "Could not get the cloud ID of {0}. Make sure that it is a Jira Cloud site."
 msgstr "Die Cloud-ID von {0} konnte nicht abgerufen werden. Bitte stellen Sie sicher, dass es eine Jira-Cloud-Site ist."
@@ -474,7 +474,7 @@ msgstr "Das Datum in Zeile {0} liegt vor dem Startdatum."
 msgid "The issue key {0} is not a GitHub issue number."
 msgstr "Der Issue-Key {0} ist keine GitHub-Issue-Nummer."
 
-#: working_time/jira_client.py:50
+#: working_time/jira_client.py:51
 #, python-brace-format
 msgid "The issue key {0} is not a Jira issue key."
 msgstr "Der Issue-Key {0} ist kein Jira-Issue-Key."

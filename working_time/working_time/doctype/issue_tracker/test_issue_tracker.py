@@ -168,6 +168,16 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 
 		self.assertEqual(len(responses.calls), 0)
 
+	@responses.activate
+	@patch("working_time.jira_client.get_cloud_id", return_value=JIRA_CLOUD_ID)
+	def test_issue_key_can_be_a_numeric_jira_id(self, get_cloud_id):
+		responses.get(
+			f"https://api.atlassian.com/ex/jira/{JIRA_CLOUD_ID}/rest/api/2/issue/10001",
+			json={"fields": {"summary": "Fix login"}},
+		)
+
+		self.assertEqual(get_issue_title(OLD_TRACKER, "10001"), "Fix login")
+
 
 class IntegrationTestGitHubIssueTracker(IntegrationTestCase):
 	@classmethod

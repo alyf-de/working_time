@@ -46,7 +46,8 @@ class JiraClient:
 	def get_issue_summary(self, key: str) -> str:
 		# The cloud ID is a part of the URL path, so a key like
 		# "../../<other cloud ID>/..." must not reach the URL.
-		if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*-[0-9]+", key):
+		# Jira accepts a key like "ABC-123" or a numeric issue ID.
+		if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*-[0-9]+|[0-9]+", key):
 			frappe.throw(_("The issue key {0} is not a Jira issue key.").format(frappe.bold(key)))
 
 		url = f"{self.url}/rest/api/2/issue/{key}"
