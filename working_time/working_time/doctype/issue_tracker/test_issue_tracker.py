@@ -5,6 +5,7 @@ from unittest.mock import MagicMock, patch
 
 import frappe
 import jwt
+import responses
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from frappe.tests import IntegrationTestCase
@@ -19,6 +20,7 @@ OLD_TRACKER = "old-tracker.example.com"
 NEW_TRACKER = "new-tracker.example.com"
 GITHUB_TRACKER = "github.com/example-org/example-repo"
 GITHUB_APP_ID = "12345"
+JIRA_CLOUD_ID = "11111111-2222-3333-4444-555555555555"
 
 
 class IntegrationTestIssueTracker(IntegrationTestCase):
@@ -38,6 +40,7 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 
 	def setUp(self):
 		super().setUp()
+		frappe.cache.delete_value(f"working_time:jira_cloud_id:{OLD_TRACKER}")
 		self.project = (
 			frappe.get_doc(
 				{
@@ -121,8 +124,9 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 		self.assertEqual(freelancer_time.time_logs[0].issue_tracker, OLD_TRACKER)
 		self.assertEqual(amended.time_logs[0].issue_tracker, OLD_TRACKER)
 
+	@patch("working_time.jira_client.get_cloud_id", return_value=JIRA_CLOUD_ID)
 	@patch("working_time.issue_utils.JiraClient.get_issue_summary", return_value="Fix login")
-	def test_timesheet_uses_issue_tracker_of_log(self, get_issue_summary):
+	def test_timesheet_uses_issue_tracker_of_log(self, get_issue_summary, get_cloud_id):
 		freelancer_time = self.get_freelancer_time().insert()
 		frappe.db.set_value("Project", self.project, "issue_tracker", NEW_TRACKER)
 
@@ -132,6 +136,47 @@ class IntegrationTestIssueTracker(IntegrationTestCase):
 		self.assertEqual(timesheet.time_logs[0].issue_url, f"https://{OLD_TRACKER}/browse/ABC-1")
 		self.assertEqual(timesheet.time_logs[0].description, "Fix login (ABC-1)")
 		get_issue_summary.assert_called_once_with("ABC-1")
+		get_cloud_id.assert_called_once_with(OLD_TRACKER)
+
+	@responses.activate
+	def test_jira_title_comes_from_api_gateway(self):
+		# An API token with scopes does not work on the site URL.
+		tenant_info_url = f"https://{OLD_TRACKER}/_edge/tenant_info"
+		issue_url = f"https://api.atlassian.com/ex/jira/{JIRA_CLOUD_ID}/rest/api/2/issue/ABC-1"
+		responses.get(tenant_info_url, json={"cloudId": JIRA_CLOUD_ID})
+		responses.get(issue_url, json={"fields": {"summary": "Fix login"}})
+
+		self.assertEqual(get_issue_title(OLD_TRACKER, "ABC-1"), "Fix login")
+		self.assertEqual(get_issue_title(OLD_TRACKER, "ABC-1"), "Fix login")
+
+		# The second lookup uses the cached cloud ID.
+		responses.assert_call_count(tenant_info_url, 1)
+		responses.assert_call_count(f"{issue_url}?fields=summary", 2)
+
+	@responses.activate
+	def test_cloud_id_lookup_failure_is_a_validation_error(self):
+		responses.get(f"https://{OLD_TRACKER}/_edge/tenant_info", status=404)
+
+		self.assertRaises(frappe.ValidationError, get_issue_title, OLD_TRACKER, "ABC-1")
+
+	@responses.activate
+	@patch("working_time.jira_client.get_cloud_id", return_value=JIRA_CLOUD_ID)
+	def test_issue_key_must_be_a_jira_key(self, get_cloud_id):
+		other_site = "../../../../../other-cloud-id/rest/api/2/issue/ABC-1"
+		for key in (other_site, "ABC-1/../ABC-2", "ABC-1?expand=names", "ABC"):
+			self.assertRaises(frappe.ValidationError, get_issue_title, OLD_TRACKER, key)
+
+		self.assertEqual(len(responses.calls), 0)
+
+	@responses.activate
+	@patch("working_time.jira_client.get_cloud_id", return_value=JIRA_CLOUD_ID)
+	def test_issue_key_can_be_a_numeric_jira_id(self, get_cloud_id):
+		responses.get(
+			f"https://api.atlassian.com/ex/jira/{JIRA_CLOUD_ID}/rest/api/2/issue/10001",
+			json={"fields": {"summary": "Fix login"}},
+		)
+
+		self.assertEqual(get_issue_title(OLD_TRACKER, "10001"), "Fix login")
 
 
 class IntegrationTestGitHubIssueTracker(IntegrationTestCase):

@@ -14,11 +14,16 @@ Each **Project** links to one **Issue Tracker** in its _Issue Tracker_ field. Se
 1. Create an **Issue Tracker**.
 2. Set _Type_ to "Jira".
 3. Enter the _Site URL_, for example `your-domain.atlassian.net`.
-4. Enter the _Username_ and an _API Token_ of a Jira user who can read the issues.
-5. Save.
+4. In _Username_, enter the email address of a Jira user who can read the issues.
+5. In _API Token_, enter an API token with scopes of this user. See below.
+6. Save.
 
-> [!WARNING]
-> Use an API token without scopes. Scoped API tokens do not work.
+To create the API token, open the [API tokens](https://id.atlassian.com/manage-profile/security/api-tokens) of the Atlassian account and click _Create API token with scopes_. Select the app "Jira" and the scope `read:jira-work`.
+
+> [!TIP]
+> An API token without scopes also works. But it has the full access of the user, so use an API token with scopes.
+
+The app only supports Jira Cloud, because it sends all requests to the API gateway of Atlassian.
 
 The _Issue Key_ of a time log is the key of the Jira issue, for example `PROJ-123`.
 

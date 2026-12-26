@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Working Time VERSION\n"
 "Report-Msgid-Bugs-To: hallo@alyf.de\n"
-"POT-Creation-Date: 2026-12-15 16:36+0053\n"
-"PO-Revision-Date: 2026-12-15 16:36+0053\n"
+"POT-Creation-Date: 2026-12-26 02:55+0053\n"
+"PO-Revision-Date: 2026-12-26 02:55+0053\n"
 "Last-Translator: hallo@alyf.de\n"
 "Language-Team: hallo@alyf.de\n"
 "MIME-Version: 1.0\n"
@@ -138,6 +138,11 @@ msgstr ""
 #: working_time/working_time/report/expected_and_actual_working_time/expected_and_actual_working_time.py:213
 msgctxt "Flexitime"
 msgid "Closing Balance"
+msgstr ""
+
+#: working_time/jira_client.py:74
+#, python-brace-format
+msgid "Could not get the cloud ID of {0}. Make sure that it is a Jira Cloud site."
 msgstr ""
 
 #. Label of a number card in the Time Tracking Workspace
@@ -457,6 +462,11 @@ msgstr ""
 #: working_time/github_client.py:34
 #, python-brace-format
 msgid "The issue key {0} is not a GitHub issue number."
+msgstr ""
+
+#: working_time/jira_client.py:51
+#, python-brace-format
+msgid "The issue key {0} is not a Jira issue key."
 msgstr ""
 
 #: working_time/working_time/doctype/freelancer_time/freelancer_time.py:59
