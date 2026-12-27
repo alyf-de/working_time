@@ -33,8 +33,8 @@ Companies that use ERPNext for time tracking and billing, with optional Atlassia
    bench install-app working_time
    ```
 
-- Create a **Jira Site**, enter your _Site URL_, _Username_ and a non-scoped _API Token_
-  (scoped API tokens are not supported)
+- Create a **Jira Site**, enter your _Site URL_, _Username_ and an _API Token_ with the scope `read:jira-work`
+  (an API token without scopes also works, but has the full access of the user; only Jira Cloud is supported)
 - Enable _Ignore Employee Time Overlap_ and _Ignore User Time Overlap_ in **Projects Settings**
 - Open or create an ERPNext **Project**
     - Link it to your **Jira Site**
